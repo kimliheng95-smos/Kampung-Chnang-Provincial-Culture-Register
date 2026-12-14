@@ -22,11 +22,16 @@
 
   let currentPhotoDataUrl = '';
   let refSequence = 1;
+  let isSampleActive = false;
+  let preSampleSnapshot = null;
 
   // DOM References
   const el = {
     form: document.getElementById('staffForm'),
     fillSampleBtn: document.getElementById('fillSampleBtn'),
+    fillSampleIconSample: document.getElementById('fillSampleIconSample'),
+    fillSampleIconBack: document.getElementById('fillSampleIconBack'),
+    fillSampleBtnLabel: document.getElementById('fillSampleBtnLabel'),
     autoKhmerDigits: document.getElementById('autoKhmerDigits'),
     cardPinsToggle: document.getElementById('cardPinsToggle'),
     formErrorBox: document.getElementById('formErrorBox'),
@@ -312,23 +317,100 @@
     el.cardRefCode.textContent = formatDisplayValue(data.refCode);
   }
 
+  function restoreSelectSnapshot(selectEl, customEl, selectValue, customValue) {
+    selectEl.value = selectValue || '';
+    const isOther = selectEl.value === OTHER_OPTION_VALUE;
+    customEl.value = isOther ? customValue || '' : '';
+    customEl.classList.toggle('hidden', !isOther);
+  }
+
   function populateForm(record) {
+    if (!record) {
+      resetForm();
+      return;
+    }
+
     el.role.value = record.role || '';
     el.fullNameKh.value = record.fullNameKh || '';
     el.fullNameLat.value = record.fullNameLat || '';
     setSelectedGender(record.gender || 'ប្រុស');
     el.civilId.value = record.civilId || '';
     el.dobText.value = record.dobText || '';
+    el.dobPicker.value = record.dobPicker || '';
     el.pob.value = record.pob || '';
     el.address.value = record.address || '';
     el.startDateText.value = record.startDateText || '';
-    setSelectWithCustom(el.generalEduSelect, el.generalEduCustom, record.generalEdu);
-    setSelectWithCustom(el.degreeSelect, el.degreeCustom, record.degree);
+    el.startDatePicker.value = record.startDatePicker || '';
+
+    if ('generalEduSelectValue' in record) {
+      restoreSelectSnapshot(
+        el.generalEduSelect,
+        el.generalEduCustom,
+        record.generalEduSelectValue,
+        record.generalEduCustomValue
+      );
+    } else {
+      setSelectWithCustom(el.generalEduSelect, el.generalEduCustom, record.generalEdu);
+    }
+
+    if ('degreeSelectValue' in record) {
+      restoreSelectSnapshot(
+        el.degreeSelect,
+        el.degreeCustom,
+        record.degreeSelectValue,
+        record.degreeCustomValue
+      );
+    } else {
+      setSelectWithCustom(el.degreeSelect, el.degreeCustom, record.degree);
+    }
+
     el.languages.value = record.languages || '';
     setPhoto(record.photoDataUrl || '');
 
     clearValidationErrors();
     renderPreview();
+  }
+
+  function captureFormSnapshot() {
+    return {
+      role: el.role.value,
+      fullNameKh: el.fullNameKh.value,
+      fullNameLat: el.fullNameLat.value,
+      gender: getSelectedGender(),
+      civilId: el.civilId.value,
+      dobText: el.dobText.value,
+      dobPicker: el.dobPicker.value,
+      pob: el.pob.value,
+      address: el.address.value,
+      startDateText: el.startDateText.value,
+      startDatePicker: el.startDatePicker.value,
+      generalEduSelectValue: el.generalEduSelect.value,
+      generalEduCustomValue: el.generalEduCustom.value,
+      degreeSelectValue: el.degreeSelect.value,
+      degreeCustomValue: el.degreeCustom.value,
+      languages: el.languages.value,
+      photoDataUrl: currentPhotoDataUrl
+    };
+  }
+
+  function updateSampleToggleButton(active) {
+    isSampleActive = Boolean(active);
+    el.fillSampleBtn.classList.toggle('is-sample-active', isSampleActive);
+    el.fillSampleBtn.setAttribute('aria-pressed', isSampleActive ? 'true' : 'false');
+    el.fillSampleBtn.title = isSampleActive
+      ? 'ចុចដើម្បីត្រឡប់ទៅទិន្នន័យដើមវិញ'
+      : 'បំពេញទិន្នន័យគំរូដូចរូបភាពដើម្បីសាកល្បង';
+    if (el.fillSampleIconSample) {
+      el.fillSampleIconSample.classList.toggle('hidden', isSampleActive);
+    }
+    if (el.fillSampleIconBack) {
+      el.fillSampleIconBack.classList.toggle('hidden', !isSampleActive);
+    }
+    if (el.fillSampleBtnLabel) {
+      el.fillSampleBtnLabel.textContent = isSampleActive
+        ? 'ត្រឡប់ក្រោយ (ដកគំរូ)'
+        : 'បំពេញទិន្នន័យគំរូ';
+    }
   }
 
   function resetForm() {
@@ -339,6 +421,8 @@
     el.startDatePicker.value = '';
     el.generalEduCustom.classList.add('hidden');
     el.degreeCustom.classList.add('hidden');
+    preSampleSnapshot = null;
+    updateSampleToggleButton(false);
     clearValidationErrors();
     renderPreview();
   }
@@ -418,7 +502,17 @@
     return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
   }
 
-  function loadSampleRecord() {
+  function toggleSampleRecord() {
+    if (isSampleActive) {
+      const snapshot = preSampleSnapshot;
+      preSampleSnapshot = null;
+      populateForm(snapshot);
+      updateSampleToggleButton(false);
+      showToast('បានត្រឡប់ទៅទិន្នន័យមុនរួចរាល់។', 'info');
+      return;
+    }
+
+    preSampleSnapshot = captureFormSnapshot();
     populateForm({
       role: 'ប្រធាននាយកដ្ឋាន',
       fullNameKh: 'កែវ កាន់វីរៈ',
@@ -434,7 +528,8 @@
       languages: 'អង់គ្លេស',
       photoDataUrl: createSamplePortraitSvgDataUrl()
     });
-    showToast('បានបំពេញទិន្នន័យគំរូរួចរាល់។ ចុច «ចុះឈ្មោះ» ដើម្បីសាកល្បង។', 'info');
+    updateSampleToggleButton(true);
+    showToast('បានបំពេញទិន្នន័យគំរូរួចរាល់។ ចុចម្តងទៀតដើម្បីត្រឡប់ក្រោយ ឬចុច «ចុះឈ្មោះ»។', 'info');
   }
 
   /* ===========================
@@ -1136,7 +1231,7 @@
       showToast('បានសម្អាតទម្រង់រួចរាល់។');
     });
 
-    el.fillSampleBtn.addEventListener('click', loadSampleRecord);
+    el.fillSampleBtn.addEventListener('click', toggleSampleRecord);
     el.printCardBtn.addEventListener('click', () => window.print());
     el.downloadPngBtn.addEventListener('click', downloadCardAsPng);
 

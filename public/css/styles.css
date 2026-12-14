@@ -218,6 +218,16 @@ body {
   background: rgba(255, 255, 255, 0.22);
 }
 
+.btn-ghost-light.is-sample-active {
+  background: rgba(200, 157, 40, 0.28);
+  border-color: rgba(246, 230, 180, 0.72);
+  color: #fff8e1;
+}
+
+.btn-ghost-light.is-sample-active:hover {
+  background: rgba(200, 157, 40, 0.4);
+}
+
 .btn-outline {
   background: #ffffff;
   border-color: var(--border-strong);
