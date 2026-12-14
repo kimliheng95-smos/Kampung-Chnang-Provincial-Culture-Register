@@ -43,8 +43,6 @@
 
     // Inputs
     role: document.getElementById('role'),
-    refCode: document.getElementById('refCode'),
-    generateRefBtn: document.getElementById('generateRefBtn'),
     fullNameKh: document.getElementById('fullNameKh'),
     fullNameLat: document.getElementById('fullNameLat'),
     civilId: document.getElementById('civilId'),
@@ -234,7 +232,7 @@
   function readFormData() {
     return {
       role: el.role.value.trim(),
-      refCode: el.refCode.value.trim(),
+      refCode: buildNextRefCode(),
       fullNameKh: el.fullNameKh.value.trim(),
       fullNameLat: el.fullNameLat.value.trim(),
       gender: getSelectedGender(),
@@ -278,13 +276,11 @@
     setCardField(el.cardSalaryGrade, FIXED_FINAL_LABEL);
     setCardField(el.cardMedals, FIXED_FINAL_LABEL);
 
-    const refText = formatDisplayValue(data.refCode) || buildNextRefCode();
-    el.cardRefCode.textContent = refText;
+    el.cardRefCode.textContent = formatDisplayValue(data.refCode);
   }
 
   function populateForm(record) {
     el.role.value = record.role || '';
-    el.refCode.value = record.refCode || '';
     el.fullNameKh.value = record.fullNameKh || '';
     el.fullNameLat.value = record.fullNameLat || '';
     setSelectedGender(record.gender || 'ប្រុស');
@@ -390,7 +386,6 @@
   function loadSampleRecord() {
     populateForm({
       role: 'ប្រធាននាយកដ្ឋាន',
-      refCode: 'RC/២០១៩/០០១',
       fullNameKh: 'កែវ កាន់វីរៈ',
       fullNameLat: 'Keo Kannvirak',
       gender: 'ប្រុស',
@@ -719,11 +714,6 @@
     if (!validateForm()) return;
 
     const payload = readFormData();
-    if (!payload.refCode) {
-      payload.refCode = buildNextRefCode();
-      el.refCode.value = payload.refCode;
-      renderPreview();
-    }
 
     el.submitTelegramBtn.disabled = true;
     const originalLabel = el.submitBtnLabel.textContent;
@@ -751,7 +741,6 @@
   function bindEvents() {
     const liveInputs = [
       el.role,
-      el.refCode,
       el.fullNameKh,
       el.fullNameLat,
       el.civilId,
@@ -789,11 +778,6 @@
     el.startDatePicker.addEventListener('change', () => {
       if (!el.startDatePicker.value) return;
       el.startDateText.value = formatKhmerServiceDate(el.startDatePicker.value);
-      renderPreview();
-    });
-
-    el.generateRefBtn.addEventListener('click', () => {
-      el.refCode.value = buildNextRefCode();
       renderPreview();
     });
 
