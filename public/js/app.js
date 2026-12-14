@@ -535,6 +535,40 @@
     return lines.length && lines[0].length ? lines : [[]];
   }
 
+  function createCultureCrestDataUrl(isWatermark = false) {
+    const svg = isWatermark
+      ? `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="29" stroke="#7A191E" stroke-width="1.5"/>
+          <circle cx="32" cy="32" r="23" stroke="#C89D28" stroke-width="1" stroke-dasharray="3 3"/>
+          <path d="M32 13C35.5 19.5 39 24.5 39 30.5C39 35.5 35.8 39 32 39C28.2 39 25 35.5 25 30.5C25 24.5 28.5 19.5 32 13Z" fill="#7A191E"/>
+          <path d="M21.5 21.5C24.5 24 27.5 28.5 26.8 34C26.2 38.2 22.8 40.5 19 39.5C15.5 38.5 14 33.8 15.5 29C16.8 25 19.2 22.8 21.5 21.5Z" fill="#C89D28"/>
+          <path d="M42.5 21.5C39.5 24 36.5 28.5 37.2 34C37.8 38.2 41.2 40.5 45 39.5C48.5 38.5 50 33.8 48.5 29C47.2 25 44.8 22.8 42.5 21.5Z" fill="#C89D28"/>
+          <path d="M18 44.5C22.5 42 41.5 42 46 44.5C43 48.5 38 50.5 32 50.5C26 50.5 21 48.5 18 44.5Z" fill="#7A191E"/>
+        </svg>`
+      : `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="30" fill="#7A191E" stroke="#C89D28" stroke-width="2.5"/>
+          <path d="M32 13C35.5 19.5 39 24.5 39 30.5C39 35.5 35.8 39 32 39C28.2 39 25 35.5 25 30.5C25 24.5 28.5 19.5 32 13Z" fill="#F6E6B4"/>
+          <path d="M21.5 21.5C24.5 24 27.5 28.5 26.8 34C26.2 38.2 22.8 40.5 19 39.5C15.5 38.5 14 33.8 15.5 29C16.8 25 19.2 22.8 21.5 21.5Z" fill="#D4AF37"/>
+          <path d="M42.5 21.5C39.5 24 36.5 28.5 37.2 34C37.8 38.2 41.2 40.5 45 39.5C48.5 38.5 50 33.8 48.5 29C47.2 25 44.8 22.8 42.5 21.5Z" fill="#D4AF37"/>
+          <path d="M18 44.5C22.5 42 41.5 42 46 44.5C43 48.5 38 50.5 32 50.5C26 50.5 21 48.5 18 44.5Z" fill="#F6E6B4"/>
+        </svg>`;
+    return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+  }
+
+  function drawRoundedRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
   async function buildCardCanvas(data) {
     if (document.fonts && document.fonts.ready) {
       await document.fonts.ready;
@@ -544,14 +578,16 @@
     const scale = 2;
     const cardW = 1040;
     const paddingX = 48;
-    const paddingTop = 42;
+    const headerTop = 36;
+    const headerDividerY = headerTop + 76;
+    const bodyTopY = headerDividerY + 22;
     const labelW = 290;
     const colonW = 28;
     const lineH = 40;
     const photoW = 188;
     const photoH = 236;
     const photoX = cardW - paddingX - photoW;
-    const photoY = paddingTop;
+    const photoY = bodyTopY;
 
     const fontRegular = '23px "Battambang", "Khmer OS Battambang", "Kantumruy Pro", sans-serif';
     const fontBold = '700 24px "Battambang", "Khmer OS Battambang", "Kantumruy Pro", sans-serif';
@@ -562,11 +598,14 @@
 
     const valueX = paddingX + labelW + colonW;
     const topValueMaxW = photoX - 28 - valueX;
-    const roleMaxW = photoX - 28 - paddingX;
+    const roleBoxW = photoX - 28 - paddingX;
+    const roleMaxW = roleBoxW - 26;
     const bottomValueMaxW = cardW - paddingX - valueX;
 
     mCtx.font = fontBold;
-    const roleText = `- តួនាទីៈ ${formatDisplayValue(data.role) || 'មិនទាន់បញ្ចូលតួនាទី'}`;
+    const rolePrefix = '- តួនាទីៈ ';
+    const rolePrefixW = mCtx.measureText(rolePrefix).width;
+    const roleText = `${rolePrefix}${formatDisplayValue(data.role) || 'មិនទាន់បញ្ចូលតួនាទី'}`;
     const roleLines = wrapCanvasText(mCtx, roleText, roleMaxW);
 
     const row1Segments = [
@@ -593,12 +632,13 @@
       { label: '៩.កាំប្រាក់', lines: [FIXED_FINAL_LABEL] }
     ];
 
-    let cursorY = paddingTop + roleLines.length * lineH + 10;
+    const roleBoxH = roleLines.length * lineH + 10;
+    let cursorY = bodyTopY + roleBoxH + 12;
     topRows.forEach((row) => {
       const count = row.styledLines ? row.styledLines.length : row.lines.length;
       cursorY += count * lineH;
     });
-    cursorY = Math.max(cursorY, photoY + photoH + 14);
+    cursorY = Math.max(cursorY, photoY + photoH + 16);
 
     bottomRows.forEach((row) => {
       cursorY += row.lines.length * lineH;
@@ -606,8 +646,8 @@
 
     const medalsFullText = `១០.ធ្លាប់ទទួលបានគ្រឿងឥស្សរិយយសៈ ៖  ${FIXED_FINAL_LABEL}`;
     const medalsLines = wrapCanvasText(mCtx, medalsFullText, cardW - paddingX * 2);
-    cursorY += medalsLines.length * lineH + 26;
-    const cardH = Math.max(cursorY + 68, 560);
+    cursorY += medalsLines.length * lineH + 22;
+    const cardH = Math.max(cursorY + 76, 650);
 
     const canvas = document.createElement('canvas');
     canvas.width = cardW * scale;
@@ -615,50 +655,149 @@
     const ctx = canvas.getContext('2d');
     ctx.scale(scale, scale);
 
+    // Warm Ivory Surface + Cultural Frame
     if (framed) {
-      ctx.fillStyle = '#e6e0d2';
+      ctx.fillStyle = '#efe7d4';
       ctx.fillRect(0, 0, cardW, cardH);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(16, 16, cardW - 32, cardH - 32);
-      ctx.strokeStyle = '#c9c0ad';
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(16, 16, cardW - 32, cardH - 32);
 
+      const bgGrad = ctx.createLinearGradient(0, 12, 0, cardH - 12);
+      bgGrad.addColorStop(0, '#ffffff');
+      bgGrad.addColorStop(1, '#fcf9f2');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(12, 12, cardW - 24, cardH - 24);
+
+      ctx.strokeStyle = '#c89d28';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(12, 12, cardW - 24, cardH - 24);
+
+      ctx.strokeStyle = 'rgba(122, 25, 30, 0.24)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(18, 18, cardW - 36, cardH - 36);
+
+      // 4 Khmer Gold Corner Brackets
+      const cSize = 26;
+      const offset = 24;
+      ctx.strokeStyle = '#9e7818';
+      ctx.lineWidth = 3;
       [
-        [26, 26],
-        [cardW - 26, 26],
-        [26, cardH - 26],
-        [cardW - 26, cardH - 26]
-      ].forEach(([cx, cy]) => {
+        [offset, offset, 1, 1],
+        [cardW - offset, offset, -1, 1],
+        [offset, cardH - offset, 1, -1],
+        [cardW - offset, cardH - offset, -1, -1]
+      ].forEach(([cx, cy, dx, dy]) => {
         ctx.beginPath();
-        ctx.arc(cx, cy, 7, 0, Math.PI * 2);
-        ctx.fillStyle = '#94a3b8';
-        ctx.fill();
-        ctx.strokeStyle = '#475569';
-        ctx.lineWidth = 1.2;
+        ctx.moveTo(cx, cy + dy * cSize);
+        ctx.lineTo(cx, cy);
+        ctx.lineTo(cx + dx * cSize, cy);
         ctx.stroke();
       });
     } else {
-      ctx.fillStyle = '#ffffff';
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, cardH);
+      bgGrad.addColorStop(0, '#ffffff');
+      bgGrad.addColorStop(1, '#fcf9f2');
+      ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, cardW, cardH);
+      ctx.strokeStyle = '#d7c79c';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(0.75, 0.75, cardW - 1.5, cardH - 1.5);
     }
 
+    // Center Subtle Watermark
+    try {
+      const wmImg = await loadImageAsync(createCultureCrestDataUrl(true));
+      ctx.save();
+      ctx.globalAlpha = 0.045;
+      ctx.drawImage(wmImg, cardW / 2 - 155, cardH * 0.56 - 155, 310, 310);
+      ctx.restore();
+    } catch {
+      // Non-fatal if watermark SVG fails
+    }
+
+    // Institutional Culture Card Header
     ctx.textBaseline = 'top';
-    ctx.fillStyle = '#111827';
+    try {
+      const crestImg = await loadImageAsync(createCultureCrestDataUrl(false));
+      ctx.drawImage(crestImg, paddingX, headerTop + 2, 62, 62);
+    } catch {
+      // Non-fatal
+    }
+
+    ctx.fillStyle = '#7a191e';
+    ctx.font = '600 18px "Kantumruy Pro", sans-serif';
+    ctx.fillText('ក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ', paddingX + 76, headerTop + 4);
+
+    ctx.fillStyle = '#5c1115';
+    ctx.font = '19px "Moul", "Battambang", "Kantumruy Pro", sans-serif';
+    ctx.fillText('មន្ទីរវប្បធម៌ និងវិចិត្រសិល្បៈ ខេត្តកំពង់ឆ្នាំង', paddingX + 76, headerTop + 33);
+
+    // Header Doc Badge
+    const badgeLabel = 'ប្រវត្តិរូបសង្ខេប';
+    ctx.font = '700 18px "Kantumruy Pro", sans-serif';
+    const badgeTextW = ctx.measureText(badgeLabel).width;
+    const badgeW = badgeTextW + 30;
+    const badgeH = 36;
+    const badgeX = cardW - paddingX - badgeW;
+    const badgeY = headerTop + 15;
+    drawRoundedRect(ctx, badgeX, badgeY, badgeW, badgeH, 18);
+    ctx.fillStyle = '#fbf4df';
+    ctx.fill();
+    ctx.strokeStyle = '#dec271';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = '#694b08';
+    ctx.fillText(badgeLabel, badgeX + 15, badgeY + 5);
+
+    // Header Crimson + Gold Double Divider
+    ctx.strokeStyle = '#7a191e';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(paddingX, headerDividerY);
+    ctx.lineTo(cardW - paddingX, headerDividerY);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(200, 157, 40, 0.8)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(paddingX, headerDividerY + 5);
+    ctx.lineTo(cardW - paddingX, headerDividerY + 5);
+    ctx.stroke();
+
+    // Role Highlight Box
+    const roleGrad = ctx.createLinearGradient(paddingX, bodyTopY, paddingX + roleBoxW, bodyTopY);
+    roleGrad.addColorStop(0, 'rgba(122, 25, 30, 0.07)');
+    roleGrad.addColorStop(1, 'rgba(200, 157, 40, 0.02)');
+    drawRoundedRect(ctx, paddingX, bodyTopY, roleBoxW, roleBoxH, 6);
+    ctx.fillStyle = roleGrad;
+    ctx.fill();
+
+    ctx.fillStyle = '#7a191e';
+    ctx.fillRect(paddingX, bodyTopY, 5, roleBoxH);
+
+    let y = bodyTopY + 5;
     ctx.font = fontBold;
-    let y = paddingTop;
-    roleLines.forEach((ln) => {
-      ctx.fillText(ln, paddingX, y);
+    roleLines.forEach((ln, idx) => {
+      if (idx === 0 && ln.startsWith(rolePrefix)) {
+        ctx.fillStyle = '#7a191e';
+        ctx.fillText(rolePrefix, paddingX + 16, y);
+        ctx.fillStyle = '#0f172a';
+        ctx.fillText(ln.slice(rolePrefix.length), paddingX + 16 + rolePrefixW, y);
+      } else {
+        ctx.fillStyle = '#0f172a';
+        ctx.fillText(ln, paddingX + 16, y);
+      }
       y += lineH;
     });
 
-    y += 10;
+    y += 12;
     topRows.forEach((row) => {
       ctx.font = fontRegular;
-      ctx.fillStyle = '#111827';
+      ctx.fillStyle = '#1e293b';
       ctx.fillText(row.label, paddingX, y);
+      ctx.fillStyle = '#7a191e';
       ctx.fillText('៖', paddingX + labelW, y);
+      ctx.fillStyle = '#0f172a';
 
+      const rowStartY = y;
       if (row.styledLines) {
         row.styledLines.forEach((lineRuns) => {
           let x = valueX;
@@ -675,18 +814,36 @@
           y += lineH;
         });
       }
+
+      // Subtle dotted row guide
+      ctx.save();
+      ctx.setLineDash([2, 4]);
+      ctx.strokeStyle = 'rgba(200, 157, 40, 0.3)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(paddingX, Math.max(rowStartY + lineH - 4, y - 4));
+      ctx.lineTo(photoX - 24, Math.max(rowStartY + lineH - 4, y - 4));
+      ctx.stroke();
+      ctx.restore();
     });
 
-    ctx.fillStyle = '#f8fafc';
+    // Double-Matted Gold Portrait Frame (4x6)
+    ctx.fillStyle = '#fffdf8';
     ctx.fillRect(photoX, photoY, photoW, photoH);
-    ctx.strokeStyle = '#cbd5e1';
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = '#c89d28';
+    ctx.lineWidth = 3;
     ctx.strokeRect(photoX, photoY, photoW, photoH);
+
+    const innerPad = 6;
+    const innerX = photoX + innerPad;
+    const innerY = photoY + innerPad;
+    const innerW = photoW - innerPad * 2;
+    const innerH = photoH - innerPad * 2;
 
     if (data.photoDataUrl) {
       const img = await loadImageAsync(data.photoDataUrl);
       const imgRatio = img.width / img.height;
-      const boxRatio = photoW / photoH;
+      const boxRatio = innerW / innerH;
       let sx = 0;
       let sy = 0;
       let sWidth = img.width;
@@ -698,35 +855,78 @@
         sHeight = img.width / boxRatio;
         sy = (img.height - sHeight) * 0.15;
       }
-      ctx.drawImage(img, sx, sy, sWidth, sHeight, photoX, photoY, photoW, photoH);
+      ctx.drawImage(img, sx, sy, sWidth, sHeight, innerX, innerY, innerW, innerH);
     } else {
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = '#d7c79c';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(innerX, innerY, innerW, innerH);
+      ctx.restore();
       ctx.fillStyle = '#94a3b8';
       ctx.font = '18px "Kantumruy Pro", sans-serif';
       ctx.fillText('រូបថត ៤×៦', photoX + 46, photoY + photoH / 2 - 12);
     }
 
-    y = Math.max(y, photoY + photoH + 14);
-    ctx.fillStyle = '#111827';
+    y = Math.max(y, photoY + photoH + 16);
     ctx.font = fontRegular;
 
     bottomRows.forEach((row) => {
+      ctx.fillStyle = '#1e293b';
       ctx.fillText(row.label, paddingX, y);
+      ctx.fillStyle = '#7a191e';
       ctx.fillText('៖', paddingX + labelW, y);
+      ctx.fillStyle = '#0f172a';
       row.lines.forEach((ln) => {
         ctx.fillText(ln, valueX, y);
         y += lineH;
       });
+
+      ctx.save();
+      ctx.setLineDash([2, 4]);
+      ctx.strokeStyle = 'rgba(200, 157, 40, 0.3)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(paddingX, y - 4);
+      ctx.lineTo(cardW - paddingX, y - 4);
+      ctx.stroke();
+      ctx.restore();
     });
 
+    ctx.fillStyle = '#0f172a';
     medalsLines.forEach((ln) => {
       ctx.fillText(ln, paddingX, y);
       y += lineH;
     });
 
+    // Official Footer Bar
+    const footerLineY = cardH - 64;
+    ctx.strokeStyle = 'rgba(200, 157, 40, 0.5)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(paddingX, footerLineY);
+    ctx.lineTo(cardW - paddingX, footerLineY);
+    ctx.stroke();
+
+    ctx.fillStyle = '#718096';
+    ctx.font = '500 17px "Kantumruy Pro", sans-serif';
+    ctx.fillText('ឯកសារផ្លូវការ • ខេត្តកំពង់ឆ្នាំង', paddingX, cardH - 49);
+
     const refText = formatDisplayValue(data.refCode) || buildNextRefCode();
-    ctx.font = '600 21px "Kantumruy Pro", sans-serif';
+    ctx.font = '700 19px "Kantumruy Pro", sans-serif';
     const refW = ctx.measureText(refText).width;
-    ctx.fillText(refText, cardW - paddingX - refW, cardH - 52);
+    const pillW = refW + 26;
+    const pillH = 34;
+    const pillX = cardW - paddingX - pillW;
+    const pillY = cardH - 54;
+    drawRoundedRect(ctx, pillX, pillY, pillW, pillH, 8);
+    ctx.fillStyle = '#fbf4df';
+    ctx.fill();
+    ctx.strokeStyle = '#dfc472';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = '#694b08';
+    ctx.fillText(refText, pillX + 13, pillY + 4);
 
     return canvas;
   }

@@ -325,7 +325,7 @@
             <h2 class="panel-title">មើលគំរូកាតទិន្នន័យជាក់ស្តែង</h2>
             <p class="panel-desc">ទម្រង់កាតបង្ហាញដូចសន្លឹកទិន្នន័យមន្ត្រីរាជការ</p>
           </div>
-          <label class="toggle-chip" title="បើក/បិទ ស៊ុម និងដែកគោលជ្រុង ៤">
+          <label class="toggle-chip" title="បើក/បិទ ស៊ុមក្បាច់ផ្លូវការ">
             <input type="checkbox" id="cardPinsToggle" checked />
             <span>ស៊ុមបែបកាតផ្លូវការ</span>
           </label>
@@ -334,10 +334,42 @@
         <div class="card-stage">
           <!-- Printable Official Profile Card -->
           <article id="officialCard" class="official-card is-framed" aria-label="គំរូកាតទិន្នន័យមន្ត្រីរាជការ">
-            <span class="corner-pin pin-tl" aria-hidden="true"></span>
-            <span class="corner-pin pin-tr" aria-hidden="true"></span>
-            <span class="corner-pin pin-bl" aria-hidden="true"></span>
-            <span class="corner-pin pin-br" aria-hidden="true"></span>
+            <span class="card-corner corner-tl" aria-hidden="true"></span>
+            <span class="card-corner corner-tr" aria-hidden="true"></span>
+            <span class="card-corner corner-bl" aria-hidden="true"></span>
+            <span class="card-corner corner-br" aria-hidden="true"></span>
+
+            <!-- Subtle Cultural Watermark -->
+            <div class="card-watermark" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="29" stroke="#7A191E" stroke-width="1.5" />
+                <circle cx="32" cy="32" r="23" stroke="#C89D28" stroke-width="1" stroke-dasharray="3 3" />
+                <path d="M32 13C35.5 19.5 39 24.5 39 30.5C39 35.5 35.8 39 32 39C28.2 39 25 35.5 25 30.5C25 24.5 28.5 19.5 32 13Z" fill="#7A191E" />
+                <path d="M21.5 21.5C24.5 24 27.5 28.5 26.8 34C26.2 38.2 22.8 40.5 19 39.5C15.5 38.5 14 33.8 15.5 29C16.8 25 19.2 22.8 21.5 21.5Z" fill="#C89D28" />
+                <path d="M42.5 21.5C39.5 24 36.5 28.5 37.2 34C37.8 38.2 41.2 40.5 45 39.5C48.5 38.5 50 33.8 48.5 29C47.2 25 44.8 22.8 42.5 21.5Z" fill="#C89D28" />
+                <path d="M18 44.5C22.5 42 41.5 42 46 44.5C43 48.5 38 50.5 32 50.5C26 50.5 21 48.5 18 44.5Z" fill="#7A191E" />
+              </svg>
+            </div>
+
+            <!-- Institutional Culture Header -->
+            <header class="card-header">
+              <div class="card-header-brand">
+                <div class="card-crest" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="32" cy="32" r="30" fill="#7A191E" stroke="#C89D28" stroke-width="2.5" />
+                    <path d="M32 13C35.5 19.5 39 24.5 39 30.5C39 35.5 35.8 39 32 39C28.2 39 25 35.5 25 30.5C25 24.5 28.5 19.5 32 13Z" fill="#F6E6B4" />
+                    <path d="M21.5 21.5C24.5 24 27.5 28.5 26.8 34C26.2 38.2 22.8 40.5 19 39.5C15.5 38.5 14 33.8 15.5 29C16.8 25 19.2 22.8 21.5 21.5Z" fill="#D4AF37" />
+                    <path d="M42.5 21.5C39.5 24 36.5 28.5 37.2 34C37.8 38.2 41.2 40.5 45 39.5C48.5 38.5 50 33.8 48.5 29C47.2 25 44.8 22.8 42.5 21.5Z" fill="#D4AF37" />
+                    <path d="M18 44.5C22.5 42 41.5 42 46 44.5C43 48.5 38 50.5 32 50.5C26 50.5 21 48.5 18 44.5Z" fill="#F6E6B4" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="card-ministry">ក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ</p>
+                  <h3 class="card-dept">មន្ទីរវប្បធម៌ និងវិចិត្រសិល្បៈ ខេត្តកំពង់ឆ្នាំង</h3>
+                </div>
+              </div>
+              <span class="card-doc-badge">ប្រវត្តិរូបសង្ខេប</span>
+            </header>
 
             <div class="card-top-grid">
               <div class="card-top-info">
@@ -435,6 +467,7 @@
             </div>
 
             <div class="card-footer">
+              <span class="card-footer-note">ឯកសារផ្លូវការ • ខេត្តកំពង់ឆ្នាំង</span>
               <span id="cardRefCode" class="card-ref-code">KC/២០២៦/០០១</span>
             </div>
           </article>
