@@ -399,7 +399,7 @@
       languages: 'អង់គ្លេស',
       photoDataUrl: createSamplePortraitSvgDataUrl()
     });
-    showToast('បានបំពេញទិន្នន័យគំរូរួចរាល់។ ចុច «បញ្ជូនចូល Telegram Group» ដើម្បីសាកល្បងផ្ញើ។', 'info');
+    showToast('បានបំពេញទិន្នន័យគំរូរួចរាល់។ ចុច «ចុះឈ្មោះ» ដើម្បីសាកល្បង។', 'info');
   }
 
   /* ===========================
@@ -717,18 +717,17 @@
 
     el.submitTelegramBtn.disabled = true;
     const originalLabel = el.submitBtnLabel.textContent;
-    el.submitBtnLabel.textContent = 'កំពុងផ្ញើចូល Telegram...';
+    el.submitBtnLabel.textContent = 'កំពុងចុះឈ្មោះ...';
 
     try {
       const cardCanvas = await buildCardCanvas(payload);
-      const result = await sendViaServer(payload, cardCanvas);
+      await sendViaServer(payload, cardCanvas);
 
       incrementRefSequence();
       resetForm();
-      const suffix = result && result.savedToNeon ? ' និងរក្សាទុកក្នុង Database' : '';
-      showToast(`បានផ្ញើទិន្នន័យរបស់ «${payload.fullNameKh}» ចូល Telegram Group${suffix} រួចរាល់!`, 'success');
+      showToast(`បានចុះឈ្មោះ «${payload.fullNameKh}» រួចរាល់!`, 'success');
     } catch (err) {
-      showToast(err.message || 'ផ្ញើចូល Telegram មិនបានសម្រេចទេ។', 'error');
+      showToast(err.message || 'ចុះឈ្មោះមិនបានសម្រេចទេ សូមសាកល្បងម្តងទៀត។', 'error');
     } finally {
       el.submitTelegramBtn.disabled = false;
       el.submitBtnLabel.textContent = originalLabel;
