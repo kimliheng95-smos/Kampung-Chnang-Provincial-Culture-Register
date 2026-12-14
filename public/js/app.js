@@ -462,6 +462,44 @@
     });
   }
 
+  function layoutStyledRuns(ctx, segments, maxWidth) {
+    const lines = [[]];
+    let currentLineWidth = 0;
+
+    for (const seg of segments) {
+      if (!seg.text) continue;
+      ctx.font = seg.font;
+      const words = seg.text.trim().split(/\s+/);
+      words.forEach((word, wIdx) => {
+        const prefix = currentLineWidth > 0 ? (wIdx === 0 ? '  ' : ' ') : '';
+        const piece = prefix + word;
+        const pieceW = ctx.measureText(piece).width;
+
+        if (currentLineWidth > 0 && currentLineWidth + pieceW > maxWidth) {
+          lines.push([]);
+          currentLineWidth = 0;
+        }
+
+        const token = currentLineWidth > 0 ? piece : word;
+        const tokenW = currentLineWidth > 0 ? pieceW : ctx.measureText(word).width;
+        if (tokenW <= maxWidth) {
+          lines[lines.length - 1].push({ text: token, font: seg.font, dy: seg.dy || 0, width: tokenW });
+          currentLineWidth += tokenW;
+        } else {
+          const wrapped = wrapCanvasText(ctx, word, maxWidth);
+          wrapped.forEach((chunk, cIdx) => {
+            if (cIdx > 0) lines.push([]);
+            const cw = ctx.measureText(chunk).width;
+            lines[lines.length - 1].push({ text: chunk, font: seg.font, dy: seg.dy || 0, width: cw });
+            currentLineWidth = cw;
+          });
+        }
+      });
+    }
+
+    return lines.length && lines[0].length ? lines : [[]];
+  }
+
   async function buildCardCanvas(data) {
     if (document.fonts && document.fonts.ready) {
       await document.fonts.ready;
@@ -474,7 +512,7 @@
     const paddingTop = 42;
     const labelW = 290;
     const colonW = 28;
-    const lineH = 38;
+    const lineH = 40;
     const photoW = 188;
     const photoH = 236;
     const photoX = cardW - paddingX - photoW;
@@ -486,42 +524,49 @@
 
     const measureCanvas = document.createElement('canvas');
     const mCtx = measureCanvas.getContext('2d');
-    mCtx.font = fontRegular;
 
+    const valueX = paddingX + labelW + colonW;
+    const topValueMaxW = photoX - 28 - valueX;
+    const roleMaxW = photoX - 28 - paddingX;
+    const bottomValueMaxW = cardW - paddingX - valueX;
+
+    mCtx.font = fontBold;
+    const roleText = `- តួនាទីៈ ${formatDisplayValue(data.role) || 'មិនទាន់បញ្ចូលតួនាទី'}`;
+    const roleLines = wrapCanvasText(mCtx, roleText, roleMaxW);
+
+    const row1Segments = [
+      { text: formatDisplayValue(data.fullNameKh), font: fontBold, dy: 0 },
+      { text: data.fullNameLat || '', font: fontLatin, dy: 2 },
+      { text: `ភេទ${data.gender}`, font: fontRegular, dy: 0 }
+    ];
+    const row1Lines = layoutStyledRuns(mCtx, row1Segments, topValueMaxW);
+
+    mCtx.font = fontRegular;
     const topRows = [
-      {
-        label: '១.គោត្តនាម និងនាម',
-        value: `${formatDisplayValue(data.fullNameKh)}${data.fullNameKh ? '   ' : ''}${
-          data.fullNameLat ? `${data.fullNameLat}   ` : ''
-        }ភេទ${data.gender}`
-      },
-      { label: '  - អត្តលេខមន្ត្រីរាជការ', value: formatDisplayValue(data.civilId) },
-      { label: '២.ថ្ងៃខែឆ្នាំកំណើត', value: formatDisplayValue(data.dobText) },
-      { label: '៣.ទីកន្លែងកំណើត', value: formatDisplayValue(data.pob) }
+      { label: '១.គោត្តនាម និងនាម', styledLines: row1Lines },
+      { label: '  - អត្តលេខមន្ត្រីរាជការ', lines: wrapCanvasText(mCtx, formatDisplayValue(data.civilId), topValueMaxW) },
+      { label: '២.ថ្ងៃខែឆ្នាំកំណើត', lines: wrapCanvasText(mCtx, formatDisplayValue(data.dobText), topValueMaxW) },
+      { label: '៣.ទីកន្លែងកំណើត', lines: wrapCanvasText(mCtx, formatDisplayValue(data.pob), topValueMaxW) }
     ];
 
     const bottomRows = [
-      { label: '៤.អាសយដ្ឋានបច្ចុប្បន្ន', value: formatDisplayValue(data.address) },
-      { label: '៥.ថ្ងៃចូលបម្រើការងារ', value: formatDisplayValue(data.startDateText) },
-      { label: '៦.កម្រិតវប្បធម៌ទូទៅ', value: formatDisplayValue(data.generalEdu) },
-      { label: '៧.សញ្ញាបត្រ', value: formatDisplayValue(data.degree) },
-      { label: '៨.ចំណេះដឹងផ្នែកភាសា', value: formatDisplayValue(data.languages) },
-      { label: '៩.កាំប្រាក់', value: FIXED_FINAL_LABEL }
+      { label: '៤.អាសយដ្ឋានបច្ចុប្បន្ន', lines: wrapCanvasText(mCtx, formatDisplayValue(data.address), bottomValueMaxW) },
+      { label: '៥.ថ្ងៃចូលបម្រើការងារ', lines: wrapCanvasText(mCtx, formatDisplayValue(data.startDateText), bottomValueMaxW) },
+      { label: '៦.កម្រិតវប្បធម៌ទូទៅ', lines: wrapCanvasText(mCtx, formatDisplayValue(data.generalEdu), bottomValueMaxW) },
+      { label: '៧.សញ្ញាបត្រ', lines: wrapCanvasText(mCtx, formatDisplayValue(data.degree), bottomValueMaxW) },
+      { label: '៨.ចំណេះដឹងផ្នែកភាសា', lines: wrapCanvasText(mCtx, formatDisplayValue(data.languages), bottomValueMaxW) },
+      { label: '៩.កាំប្រាក់', lines: [FIXED_FINAL_LABEL] }
     ];
 
-    const topValueMaxW = photoX - 24 - (paddingX + labelW + colonW);
-    const bottomValueMaxW = cardW - paddingX - (paddingX + labelW + colonW);
-
-    let cursorY = paddingTop + lineH + 10;
+    let cursorY = paddingTop + roleLines.length * lineH + 10;
     topRows.forEach((row) => {
-      const lines = wrapCanvasText(mCtx, row.value, topValueMaxW);
-      cursorY += lines.length * lineH;
+      const count = row.styledLines ? row.styledLines.length : row.lines.length;
+      cursorY += count * lineH;
     });
-    cursorY = Math.max(cursorY, photoY + photoH + 10);
+    cursorY = Math.max(cursorY, photoY + photoH + 14);
 
     bottomRows.forEach((row) => {
-      const lines = wrapCanvasText(mCtx, row.value, bottomValueMaxW);
-      cursorY += lines.length * lineH;
+      cursorY += row.lines.length * lineH;
     });
 
     const medalsFullText = `១០.ធ្លាប់ទទួលបានគ្រឿងឥស្សរិយយសៈ ៖  ${FIXED_FINAL_LABEL}`;
@@ -566,37 +611,32 @@
     ctx.textBaseline = 'top';
     ctx.fillStyle = '#111827';
     ctx.font = fontBold;
-    ctx.fillText(`- តួនាទីៈ ${formatDisplayValue(data.role) || 'មិនទាន់បញ្ចូលតួនាទី'}`, paddingX, paddingTop);
+    let y = paddingTop;
+    roleLines.forEach((ln) => {
+      ctx.fillText(ln, paddingX, y);
+      y += lineH;
+    });
 
-    let y = paddingTop + lineH + 10;
-    topRows.forEach((row, index) => {
+    y += 10;
+    topRows.forEach((row) => {
       ctx.font = fontRegular;
       ctx.fillStyle = '#111827';
       ctx.fillText(row.label, paddingX, y);
       ctx.fillText('៖', paddingX + labelW, y);
 
-      if (index === 0) {
-        const khPart = formatDisplayValue(data.fullNameKh);
-        const latPart = data.fullNameLat ? `${khPart ? '  ' : ''}${data.fullNameLat}` : '';
-        const genPart = `${khPart || latPart ? '  ' : ''}ភេទ${data.gender}`;
-        let x = paddingX + labelW + colonW;
-        if (khPart) {
-          ctx.font = fontBold;
-          ctx.fillText(khPart, x, y);
-          x += ctx.measureText(khPart).width;
-        }
-        if (latPart) {
-          ctx.font = fontLatin;
-          ctx.fillText(latPart, x, y + 2);
-          x += ctx.measureText(latPart).width;
-        }
-        ctx.font = fontRegular;
-        ctx.fillText(genPart, x, y);
-        y += lineH;
+      if (row.styledLines) {
+        row.styledLines.forEach((lineRuns) => {
+          let x = valueX;
+          lineRuns.forEach((run) => {
+            ctx.font = run.font;
+            ctx.fillText(run.text, x, y + run.dy);
+            x += run.width;
+          });
+          y += lineH;
+        });
       } else {
-        const lines = wrapCanvasText(ctx, row.value, topValueMaxW);
-        lines.forEach((ln) => {
-          ctx.fillText(ln, paddingX + labelW + colonW, y);
+        row.lines.forEach((ln) => {
+          ctx.fillText(ln, valueX, y);
           y += lineH;
         });
       }
@@ -630,16 +670,15 @@
       ctx.fillText('រូបថត ៤×៦', photoX + 46, photoY + photoH / 2 - 12);
     }
 
-    y = Math.max(y, photoY + photoH + 10);
+    y = Math.max(y, photoY + photoH + 14);
     ctx.fillStyle = '#111827';
     ctx.font = fontRegular;
 
     bottomRows.forEach((row) => {
       ctx.fillText(row.label, paddingX, y);
       ctx.fillText('៖', paddingX + labelW, y);
-      const lines = wrapCanvasText(ctx, row.value, bottomValueMaxW);
-      lines.forEach((ln) => {
-        ctx.fillText(ln, paddingX + labelW + colonW, y);
+      row.lines.forEach((ln) => {
+        ctx.fillText(ln, valueX, y);
         y += lineH;
       });
     });
