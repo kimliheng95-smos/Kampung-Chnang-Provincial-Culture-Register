@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ប្រព័ន្ធបញ្ចូលទិន្នន័យមន្ត្រីរាជការ | មន្ទីរវប្បធម៌ និងវិចិត្រសិល្បៈ ខេត្តកំពង់ឆ្នាំង</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Institutional Header -->
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="30" fill="#7A191E" stroke="#D4AF37" stroke-width="2.5" />
+            <circle cx="32" cy="32" r="24" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 3" />
+            <path
+              d="M32 13C35.5 19.5 39 24.5 39 30.5C39 35.5 35.8 39 32 39C28.2 39 25 35.5 25 30.5C25 24.5 28.5 19.5 32 13Z"
+              fill="#F6E6B4"
+            />
+            <path
+              d="M21.5 21.5C24.5 24 27.5 28.5 26.8 34C26.2 38.2 22.8 40.5 19 39.5C15.5 38.5 14 33.8 15.5 29C16.8 25 19.2 22.8 21.5 21.5Z"
+              fill="#D4AF37"
+              fill-opacity="0.9"
+            />
+            <path
+              d="M42.5 21.5C39.5 24 36.5 28.5 37.2 34C37.8 38.2 41.2 40.5 45 39.5C48.5 38.5 50 33.8 48.5 29C47.2 25 44.8 22.8 42.5 21.5Z"
+              fill="#D4AF37"
+              fill-opacity="0.9"
+            />
+            <path d="M18 44.5C22.5 42 41.5 42 46 44.5C43 48.5 38 50.5 32 50.5C26 50.5 21 48.5 18 44.5Z" fill="#F6E6B4" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <p class="brand-kingdom">ព្រះរាជាណាចក្រកម្ពុជា • ក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ</p>
+          <h1 class="brand-title">មន្ទីរវប្បធម៌ និងវិចិត្រសិល្បៈ ខេត្តកំពង់ឆ្នាំង</h1>
+          <p class="brand-subtitle">Homescreen បញ្ចូលទិន្នន័យមន្ត្រីរាជការ ផ្ញើចូល Telegram Group</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost-light" id="fillSampleBtn" title="បំពេញទិន្នន័យគំរូដូចរូបភាពដើម្បីសាកល្បង">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+          បំពេញទិន្នន័យគំរូ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Quick Section Bar -->
+  <nav class="mobile-quick-nav no-print" aria-label="ផ្លូវកាត់លើទូរសព្ទ">
+    <a href="#formSection" class="quick-nav-link is-active">ទម្រង់បញ្ចូល</a>
+    <a href="#previewSection" class="quick-nav-link">មើលគំរូកាត</a>
+  </nav>
+
+  <main class="main-container">
+    <!-- Primary Homescreen Workspace: Input Form + Live Card Preview -->
+    <section class="workspace-grid" aria-label="បញ្ចូលទិន្នន័យ និងមើលគំរូកាត">
+      <!-- Left: Staff Data Input Form -->
+      <div id="formSection" class="panel form-panel no-print">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">ទម្រង់បញ្ចូលព័ត៌មានមន្ត្រីរាជការ</h2>
+            <p class="panel-desc">សូមបំពេញព័ត៌មានខាងក្រោម រួចចុចបញ្ជូន ដើម្បីផ្ញើចូល Telegram Group</p>
+          </div>
+          <label class="toggle-chip" title="បម្លែងលេខ 0-9 ទៅជាលេខខ្មែរ ០-៩ លើកាតមើលជាក់ស្តែង">
+            <input type="checkbox" id="autoKhmerDigits" checked />
+            <span>លេខខ្មែរ (០-៩)</span>
+          </label>
+        </div>
+
+        <form id="staffForm" novalidate>
+          <!-- Section 1: Photo, Role & Code -->
+          <div class="form-section">
+            <div class="section-heading">
+              <span class="section-badge">១</span>
+              <h3>រូបថត តួនាទី និងលេខកូដ</h3>
+            </div>
+
+            <div class="top-input-layout">
+              <!-- Photo Uploader -->
+              <div class="photo-upload-wrap">
+                <label class="field-label">រូបថតមន្ត្រី (៤×៦)</label>
+                <div class="photo-dropzone" id="photoDropzone" tabindex="0" role="button" aria-label="ជ្រើសរើស ឬអូសរូបថតដាក់ទីនេះ">
+                  <input type="file" id="photoInput" accept="image/*" hidden />
+                  <img id="formPhotoPreview" class="photo-preview hidden" alt="រូបថតមន្ត្រី" />
+                  <div id="photoPlaceholder" class="photo-placeholder">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                      <circle cx="8.5" cy="8.5" r="1.5" />
+                      <polyline points="21 15 16 10 5 21" />
+                    </svg>
+                    <span class="upload-title">ជ្រើសរូបថត</span>
+                    <span class="upload-hint">ចុច ឬ អូសទម្លាក់ (JPG, PNG)</span>
+                  </div>
+                </div>
+                <div class="photo-actions">
+                  <button type="button" class="btn btn-xs btn-outline" id="choosePhotoBtn">ប្តូររូបថត</button>
+                  <button type="button" class="btn btn-xs btn-danger-ghost hidden" id="removePhotoBtn">លុបរូប</button>
+                </div>
+              </div>
+
+              <!-- Role + Document Ref Code -->
+              <div class="top-fields-stack">
+                <div class="field-group">
+                  <label class="field-label" for="role">
+                    តួនាទី <span class="required">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="role"
+                    name="role"
+                    list="roleSuggestions"
+                    placeholder="ឧ. ប្រធាននាយកដ្ឋាន / ប្រធានមន្ទីរ / មន្ត្រីជំនាញ"
+                    required
+                  />
+                  <datalist id="roleSuggestions">
+                    <option value="ប្រធានមន្ទីរ"></option>
+                    <option value="អនុប្រធានមន្ទីរ"></option>
+                    <option value="ប្រធាននាយកដ្ឋាន"></option>
+                    <option value="ប្រធានការិយាល័យ"></option>
+                    <option value="អនុប្រធានការិយាល័យ"></option>
+                    <option value="មន្ត្រីជំនាញ"></option>
+                    <option value="មន្ត្រីរដ្ឋបាល"></option>
+                    <option value="មន្ត្រីគណនេយ្យ"></option>
+                  </datalist>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="refCode">លេខកូដឯកសារ (ជ្រុងខាងក្រោម)</label>
+                  <div class="input-with-action">
+                    <input
+                      type="text"
+                      id="refCode"
+                      name="refCode"
+                      placeholder="ឧ. RC/២០១៩/០០១ ឬ KC/២០២៦/០០១"
+                    />
+                    <button type="button" class="btn btn-xs btn-soft" id="generateRefBtn" title="បង្កើតលេខកូដស្វ័យប្រវត្តិ">
+                      កូដថ្មី
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2: Personal Information -->
+          <div class="form-section">
+            <div class="section-heading">
+              <span class="section-badge">២</span>
+              <h3>ព័ត៌មានផ្ទាល់ខ្លួន</h3>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="fullNameKh">
+                  ១. គោត្តនាម និងនាម (អក្សរខ្មែរ) <span class="required">*</span>
+                </label>
+                <input type="text" id="fullNameKh" name="fullNameKh" placeholder="ឧ. កែវ កាន់វីរៈ" required />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="fullNameLat">ឈ្មោះជាអក្សរឡាតាំង (Latin)</label>
+                <input type="text" id="fullNameLat" name="fullNameLat" placeholder="ឧ. Keo Kannvirak" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label class="field-label">ភេទ</label>
+                <div class="radio-segmented" role="radiogroup" aria-label="ជ្រើសរើសភេទ">
+                  <label class="radio-pill">
+                    <input type="radio" name="gender" value="ប្រុស" checked />
+                    <span>ប្រុស</span>
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="gender" value="ស្រី" />
+                    <span>ស្រី</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="civilId">
+                  - អត្តលេខមន្ត្រីរាជការ <span class="required">*</span>
+                </label>
+                <input type="text" id="civilId" name="civilId" placeholder="ឧ. ១៦៨២១០០០៣៤" required />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="dobText">២. ថ្ងៃខែឆ្នាំកំណើត</label>
+                <div class="input-with-date">
+                  <input type="text" id="dobText" name="dobText" placeholder="ឧ. ២៧ មិថុនា ១៩៦៨" />
+                  <label class="date-picker-btn" title="ជ្រើសរើសតាមប្រតិទិន">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                      <line x1="16" y1="2" x2="16" y2="6" />
+                      <line x1="8" y1="2" x2="8" y2="6" />
+                      <line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                    <input type="date" id="dobPicker" aria-label="ប្រតិទិនថ្ងៃខែឆ្នាំកំណើត" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="startDateText">៥. ថ្ងៃចូលបម្រើការងារ</label>
+                <div class="input-with-date">
+                  <input type="text" id="startDateText" name="startDateText" placeholder="ឧ. ថ្ងៃទី១០-១០-១៩៨៧" />
+                  <label class="date-picker-btn" title="ជ្រើសរើសតាមប្រតិទិន">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                      <line x1="16" y1="2" x2="16" y2="6" />
+                      <line x1="8" y1="2" x2="8" y2="6" />
+                      <line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                    <input type="date" id="startDatePicker" aria-label="ប្រតិទិនថ្ងៃចូលបម្រើការងារ" />
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="pob">៣. ទីកន្លែងកំណើត</label>
+              <input type="text" id="pob" name="pob" placeholder="ឧ. ឃុំរកា ស្រុកទ្រាំង ខេត្តតាកែវ" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="address">៤. អាសយដ្ឋានបច្ចុប្បន្ន</label>
+              <input
+                type="text"
+                id="address"
+                name="address"
+                placeholder="ឧ. ភូមិទី១៣ សង្កាត់បឹងកក់I ខណ្ឌទួលគោក រាជធានីភ្នំពេញ"
+              />
+            </div>
+          </div>
+
+          <!-- Section 3: Education & Languages -->
+          <div class="form-section">
+            <div class="section-heading">
+              <span class="section-badge">៣</span>
+              <h3>កម្រិតវប្បធម៌ សញ្ញាបត្រ និងភាសា</h3>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="generalEdu">៦. កម្រិតវប្បធម៌ទូទៅ</label>
+                <input
+                  type="text"
+                  id="generalEdu"
+                  name="generalEdu"
+                  list="generalEduSuggestions"
+                  placeholder="ឧ. សញ្ញាបត្រទុតិយភូមិ"
+                />
+                <datalist id="generalEduSuggestions">
+                  <option value="សញ្ញាបត្រទុតិយភូមិ"></option>
+                  <option value="សញ្ញាបត្របឋមភូមិ"></option>
+                  <option value="មធ្យមសិក្សាទុតិយភូមិ"></option>
+                  <option value="មធ្យមសិក្សាបឋមភូមិ"></option>
+                </datalist>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="degree">៧. សញ្ញាបត្រ</label>
+                <input
+                  type="text"
+                  id="degree"
+                  name="degree"
+                  list="degreeSuggestions"
+                  placeholder="ឧ. បញ្ញាបត្រជាន់ខ្ពស់ ជំនាញសេដ្ឋកិច្ច"
+                />
+                <datalist id="degreeSuggestions">
+                  <option value="បរិញ្ញាបត្រជាន់ខ្ពស់ "></option>
+                  <option value="បញ្ញាបត្រជាន់ខ្ពស់ "></option>
+                  <option value="បរិញ្ញាបត្រ "></option>
+                  <option value="បរិញ្ញាបត្ររង "></option>
+                  <option value="សញ្ញាបត្របច្ចេកទេស និងវិជ្ជាជីវៈ"></option>
+                  <option value="បណ្ឌិត "></option>
+                </datalist>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="languages">៨. ចំណេះដឹងផ្នែកភាសា</label>
+              <input type="text" id="languages" name="languages" placeholder="ឧ. អង់គ្លេស (ឬ អង់គ្លេស, បារាំង)" />
+              <div class="quick-chips" data-target="languages">
+                <button type="button" class="chip" data-value="អង់គ្លេស">+ អង់គ្លេស</button>
+                <button type="button" class="chip" data-value="បារាំង">+ បារាំង</button>
+                <button type="button" class="chip" data-value="ចិន">+ ចិន</button>
+                <button type="button" class="chip" data-value="ថៃ">+ ថៃ</button>
+                <button type="button" class="chip" data-value="វៀតណាម">+ វៀតណាម</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="formErrorBox" class="form-error hidden" role="alert"></div>
+
+          <!-- Form Submit Actions -->
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg" id="submitTelegramBtn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 2L11 13" />
+                <path d="M22 2L15 22l-4-9-9-4 20-7z" />
+              </svg>
+              <span id="submitBtnLabel">បញ្ជូនចូល Telegram Group</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-lg" id="resetBtn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="1 4 1 10 7 10" />
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+              </svg>
+              សម្អាតទម្រង់
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right: Live Official Profile Card Preview -->
+      <aside id="previewSection" class="panel preview-panel">
+        <div class="panel-header no-print">
+          <div>
+            <h2 class="panel-title">មើលគំរូកាតទិន្នន័យជាក់ស្តែង</h2>
+            <p class="panel-desc">ទម្រង់កាតបង្ហាញដូចសន្លឹកទិន្នន័យមន្ត្រីរាជការ</p>
+          </div>
+          <label class="toggle-chip" title="បើក/បិទ ស៊ុម និងដែកគោលជ្រុង ៤">
+            <input type="checkbox" id="cardPinsToggle" checked />
+            <span>ស៊ុមបែបកាតផ្លូវការ</span>
+          </label>
+        </div>
+
+        <div class="card-stage">
+          <!-- Printable Official Profile Card -->
+          <article id="officialCard" class="official-card is-framed" aria-label="គំរូកាតទិន្នន័យមន្ត្រីរាជការ">
+            <span class="corner-pin pin-tl" aria-hidden="true"></span>
+            <span class="corner-pin pin-tr" aria-hidden="true"></span>
+            <span class="corner-pin pin-bl" aria-hidden="true"></span>
+            <span class="corner-pin pin-br" aria-hidden="true"></span>
+
+            <div class="card-top-grid">
+              <div class="card-top-info">
+                <div class="card-role-line">
+                  <span class="role-prefix">- តួនាទីៈ</span>
+                  <span id="cardRole" class="role-value placeholder-text">មិនទាន់បញ្ចូលតួនាទី</span>
+                </div>
+
+                <div class="card-rows-group">
+                  <div class="card-row">
+                    <span class="card-label">១.គោត្តនាម និងនាម</span>
+                    <span class="card-colon">៖</span>
+                    <span class="card-value card-name-combo">
+                      <strong id="cardNameKh" class="placeholder-text"></strong>
+                      <span id="cardNameLat" class="latin-name"></span>
+                      <span id="cardGender" class="gender-text">ភេទប្រុស</span>
+                    </span>
+                  </div>
+
+                  <div class="card-row">
+                    <span class="card-label card-sub-label">- អត្តលេខមន្ត្រីរាជការ</span>
+                    <span class="card-colon">៖</span>
+                    <span id="cardCivilId" class="card-value placeholder-text"></span>
+                  </div>
+
+                  <div class="card-row">
+                    <span class="card-label">២.ថ្ងៃខែឆ្នាំកំណើត</span>
+                    <span class="card-colon">៖</span>
+                    <span id="cardDob" class="card-value placeholder-text"></span>
+                  </div>
+
+                  <div class="card-row">
+                    <span class="card-label">៣.ទីកន្លែងកំណើត</span>
+                    <span class="card-colon">៖</span>
+                    <span id="cardPob" class="card-value placeholder-text"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Portrait Photo Box (Top Right) -->
+              <div class="card-photo-frame" id="cardPhotoFrame">
+                <img id="cardPhotoImg" class="hidden" alt="រូបថតមន្ត្រី" />
+                <div id="cardPhotoEmpty" class="card-photo-empty">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                  <span>រូបថត ៤×៦</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Remaining Rows Spanning Full Width -->
+            <div class="card-rows-group card-bottom-rows">
+              <div class="card-row">
+                <span class="card-label">៤.អាសយដ្ឋានបច្ចុប្បន្ន</span>
+                <span class="card-colon">៖</span>
+                <span id="cardAddress" class="card-value placeholder-text"></span>
+              </div>
+
+              <div class="card-row">
+                <span class="card-label">៥.ថ្ងៃចូលបម្រើការងារ</span>
+                <span class="card-colon">៖</span>
+                <span id="cardStartDate" class="card-value placeholder-text"></span>
+              </div>
+
+              <div class="card-row">
+                <span class="card-label">៦.កម្រិតវប្បធម៌ទូទៅ</span>
+                <span class="card-colon">៖</span>
+                <span id="cardGeneralEdu" class="card-value placeholder-text"></span>
+              </div>
+
+              <div class="card-row">
+                <span class="card-label">៧.សញ្ញាបត្រ</span>
+                <span class="card-colon">៖</span>
+                <span id="cardDegree" class="card-value placeholder-text"></span>
+              </div>
+
+              <div class="card-row">
+                <span class="card-label">៨.ចំណេះដឹងផ្នែកភាសា</span>
+                <span class="card-colon">៖</span>
+                <span id="cardLanguages" class="card-value placeholder-text"></span>
+              </div>
+
+              <div class="card-row">
+                <span class="card-label">៩.កាំប្រាក់</span>
+                <span class="card-colon">៖</span>
+                <span id="cardSalaryGrade" class="card-value">ចុងក្រោយ</span>
+              </div>
+
+              <div class="card-row-inline">
+                <span class="card-label-inline">១០.ធ្លាប់ទទួលបានគ្រឿងឥស្សរិយយសៈ ៖</span>
+                <span id="cardMedals" class="card-value">ចុងក្រោយ</span>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <span id="cardRefCode" class="card-ref-code">KC/២០២៦/០០១</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="preview-actions no-print">
+          <button type="button" class="btn btn-primary" id="printCardBtn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            បោះពុម្ព / រក្សាទុក PDF
+          </button>
+          <button type="button" class="btn btn-outline" id="downloadPngBtn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            ទាញយករូបភាព (PNG)
+          </button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="app-footer no-print">
+    <p>មន្ទីរវប្បធម៌ និងវិចិត្រសិល្បៈ ខេត្តកំពង់ឆ្នាំង • ប្រព័ន្ធបញ្ចូលទិន្នន័យមន្ត្រីរាជការ</p>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="toast-container no-print" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

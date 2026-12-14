@@ -1,0 +1,19 @@
+{
+  "name": "kc-culture-staff-intake",
+  "version": "1.0.0",
+  "description": "Homescreen intake form sending Kampong Chhnang Provincial Department of Culture and Fine Arts staff records to Neon PostgreSQL and a Telegram group via Cloudflare Pages Functions",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "echo Static site and Pages Functions ready",
+    "cf:dev": "npx wrangler pages dev",
+    "cf:deploy": "npx wrangler pages deploy"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
