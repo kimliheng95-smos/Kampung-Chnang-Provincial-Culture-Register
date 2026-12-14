@@ -244,39 +244,42 @@
 
             <div class="form-grid-2">
               <div class="field-group">
-                <label class="field-label" for="generalEdu">៦. កម្រិតវប្បធម៌ទូទៅ</label>
+                <label class="field-label" for="generalEduSelect">៦. កម្រិតវប្បធម៌ទូទៅ</label>
+                <select id="generalEduSelect" name="generalEduSelect">
+                  <option value="">-- ជ្រើសរើសកម្រិតវប្បធម៌ទូទៅ --</option>
+                  <option value="បរិញ្ញាបត្រ">បរិញ្ញាបត្រ</option>
+                  <option value="បឋមភូមិ">បឋមភូមិ</option>
+                  <option value="ទុតិយភូមិ">ទុតិយភូមិ</option>
+                  <option value="__other__">ផ្សេងៗ</option>
+                </select>
                 <input
                   type="text"
-                  id="generalEdu"
-                  name="generalEdu"
-                  list="generalEduSuggestions"
-                  placeholder="ឧ. សញ្ញាបត្រទុតិយភូមិ"
+                  id="generalEduCustom"
+                  class="custom-select-input hidden"
+                  placeholder="សូមបញ្ចូលកម្រិតវប្បធម៌ទូទៅ..."
+                  aria-label="កម្រិតវប្បធម៌ទូទៅផ្សេងៗ"
                 />
-                <datalist id="generalEduSuggestions">
-                  <option value="សញ្ញាបត្រទុតិយភូមិ"></option>
-                  <option value="សញ្ញាបត្របឋមភូមិ"></option>
-                  <option value="មធ្យមសិក្សាទុតិយភូមិ"></option>
-                  <option value="មធ្យមសិក្សាបឋមភូមិ"></option>
-                </datalist>
               </div>
 
               <div class="field-group">
-                <label class="field-label" for="degree">៧. សញ្ញាបត្រ</label>
+                <label class="field-label" for="degreeSelect">៧. សញ្ញាបត្រ</label>
+                <select id="degreeSelect" name="degreeSelect">
+                  <option value="">-- ជ្រើសរើសសញ្ញាបត្រ --</option>
+                  <option value="បរិញ្ញាបត្រ">បរិញ្ញាបត្រ</option>
+                  <option value="បឋមភូមិ">បឋមភូមិ</option>
+                  <option value="ទុតិយភូមិ">ទុតិយភូមិ</option>
+                  <option value="បរិញ្ញាបត្ររង">បរិញ្ញាបត្ររង</option>
+                  <option value="បរិញ្ញាបត្រជាន់ខ្ពស់">បរិញ្ញាបត្រជាន់ខ្ពស់</option>
+                  <option value="បណ្ឌិត">បណ្ឌិត</option>
+                  <option value="__other__">ផ្សេងៗ</option>
+                </select>
                 <input
                   type="text"
-                  id="degree"
-                  name="degree"
-                  list="degreeSuggestions"
-                  placeholder="ឧ. បញ្ញាបត្រជាន់ខ្ពស់ ជំនាញសេដ្ឋកិច្ច"
+                  id="degreeCustom"
+                  class="custom-select-input hidden"
+                  placeholder="សូមបញ្ចូលសញ្ញាបត្រ ឬជំនាញ..."
+                  aria-label="សញ្ញាបត្រផ្សេងៗ"
                 />
-                <datalist id="degreeSuggestions">
-                  <option value="បរិញ្ញាបត្រជាន់ខ្ពស់ "></option>
-                  <option value="បញ្ញាបត្រជាន់ខ្ពស់ "></option>
-                  <option value="បរិញ្ញាបត្រ "></option>
-                  <option value="បរិញ្ញាបត្ររង "></option>
-                  <option value="សញ្ញាបត្របច្ចេកទេស និងវិជ្ជាជីវៈ"></option>
-                  <option value="បណ្ឌិត "></option>
-                </datalist>
               </div>
             </div>
 

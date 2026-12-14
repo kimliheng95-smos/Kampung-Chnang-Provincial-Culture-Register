@@ -524,6 +524,10 @@ textarea {
   gap: 8px;
 }
 
+.custom-select-input {
+  margin-top: 6px;
+}
+
 .date-picker-btn {
   position: relative;
   display: inline-flex;

@@ -3,6 +3,7 @@
 
   const REF_SEQ_KEY = 'kc_culture_ref_seq_v1';
   const FIXED_FINAL_LABEL = 'ចុងក្រោយ';
+  const OTHER_OPTION_VALUE = '__other__';
   const KHMER_DIGITS = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩'];
   const KHMER_MONTHS = [
     'មករា',
@@ -52,8 +53,10 @@
     startDatePicker: document.getElementById('startDatePicker'),
     pob: document.getElementById('pob'),
     address: document.getElementById('address'),
-    generalEdu: document.getElementById('generalEdu'),
-    degree: document.getElementById('degree'),
+    generalEduSelect: document.getElementById('generalEduSelect'),
+    generalEduCustom: document.getElementById('generalEduCustom'),
+    degreeSelect: document.getElementById('degreeSelect'),
+    degreeCustom: document.getElementById('degreeCustom'),
     languages: document.getElementById('languages'),
 
     // Card preview
@@ -229,6 +232,36 @@
     if (target) target.checked = true;
   }
 
+  function readSelectWithCustom(selectEl, customEl) {
+    if (selectEl.value === OTHER_OPTION_VALUE) {
+      return customEl.value.trim();
+    }
+    return selectEl.value.trim();
+  }
+
+  function setSelectWithCustom(selectEl, customEl, rawValue) {
+    const val = String(rawValue || '').trim();
+    if (!val) {
+      selectEl.value = '';
+      customEl.value = '';
+      customEl.classList.add('hidden');
+      return;
+    }
+
+    const hasPreset = Array.from(selectEl.options).some(
+      (opt) => opt.value !== OTHER_OPTION_VALUE && opt.value === val
+    );
+    if (hasPreset) {
+      selectEl.value = val;
+      customEl.value = '';
+      customEl.classList.add('hidden');
+    } else {
+      selectEl.value = OTHER_OPTION_VALUE;
+      customEl.value = val;
+      customEl.classList.remove('hidden');
+    }
+  }
+
   function readFormData() {
     return {
       role: el.role.value.trim(),
@@ -241,8 +274,8 @@
       pob: el.pob.value.trim(),
       address: el.address.value.trim(),
       startDateText: el.startDateText.value.trim(),
-      generalEdu: el.generalEdu.value.trim(),
-      degree: el.degree.value.trim(),
+      generalEdu: readSelectWithCustom(el.generalEduSelect, el.generalEduCustom),
+      degree: readSelectWithCustom(el.degreeSelect, el.degreeCustom),
       languages: el.languages.value.trim(),
       salaryGrade: FIXED_FINAL_LABEL,
       medals: FIXED_FINAL_LABEL,
@@ -289,8 +322,8 @@
     el.pob.value = record.pob || '';
     el.address.value = record.address || '';
     el.startDateText.value = record.startDateText || '';
-    el.generalEdu.value = record.generalEdu || '';
-    el.degree.value = record.degree || '';
+    setSelectWithCustom(el.generalEduSelect, el.generalEduCustom, record.generalEdu);
+    setSelectWithCustom(el.degreeSelect, el.degreeCustom, record.degree);
     el.languages.value = record.languages || '';
     setPhoto(record.photoDataUrl || '');
 
@@ -304,6 +337,8 @@
     setPhoto('');
     el.dobPicker.value = '';
     el.startDatePicker.value = '';
+    el.generalEduCustom.classList.add('hidden');
+    el.degreeCustom.classList.add('hidden');
     clearValidationErrors();
     renderPreview();
   }
@@ -394,8 +429,8 @@
       pob: 'ឃុំរកា ស្រុកទ្រាំង ខេត្តតាកែវ',
       address: 'ភូមិទី១៣ សង្កាត់បឹងកក់I ខណ្ឌទួលគោក រាជធានីភ្នំពេញ',
       startDateText: 'ថ្ងៃទី១០-១០-១៩៨៧',
-      generalEdu: 'សញ្ញាបត្រទុតិយភូមិ',
-      degree: 'បញ្ញាបត្រជាន់ខ្ពស់ ជំនាញសេដ្ឋកិច្ច',
+      generalEdu: 'ទុតិយភូមិ',
+      degree: 'បរិញ្ញាបត្រជាន់ខ្ពស់',
       languages: 'អង់គ្លេស',
       photoDataUrl: createSamplePortraitSvgDataUrl()
     });
@@ -786,8 +821,6 @@
       el.pob,
       el.address,
       el.startDateText,
-      el.generalEdu,
-      el.degree,
       el.languages
     ];
 
@@ -797,6 +830,24 @@
         renderPreview();
       });
     });
+
+    function bindSelectWithCustom(selectEl, customEl) {
+      selectEl.addEventListener('change', () => {
+        const isOther = selectEl.value === OTHER_OPTION_VALUE;
+        customEl.classList.toggle('hidden', !isOther);
+        if (isOther) {
+          customEl.focus();
+        } else {
+          customEl.value = '';
+        }
+        renderPreview();
+      });
+
+      customEl.addEventListener('input', renderPreview);
+    }
+
+    bindSelectWithCustom(el.generalEduSelect, el.generalEduCustom);
+    bindSelectWithCustom(el.degreeSelect, el.degreeCustom);
 
     el.form.querySelectorAll('input[name="gender"]').forEach((radio) => {
       radio.addEventListener('change', renderPreview);
