@@ -2,7 +2,6 @@
   'use strict';
 
   const REF_SEQ_KEY = 'kc_culture_ref_seq_v1';
-  const FIXED_FINAL_LABEL = 'ចុងក្រោយ';
   const OTHER_OPTION_VALUE = '__other__';
   const KHMER_DIGITS = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩'];
   const KHMER_MONTHS = [
@@ -63,6 +62,8 @@
     degreeSelect: document.getElementById('degreeSelect'),
     degreeCustom: document.getElementById('degreeCustom'),
     languages: document.getElementById('languages'),
+    salaryGrade: document.getElementById('salaryGrade'),
+    medals: document.getElementById('medals'),
 
     // Card preview
     officialCard: document.getElementById('officialCard'),
@@ -282,8 +283,8 @@
       generalEdu: readSelectWithCustom(el.generalEduSelect, el.generalEduCustom),
       degree: readSelectWithCustom(el.degreeSelect, el.degreeCustom),
       languages: el.languages.value.trim(),
-      salaryGrade: FIXED_FINAL_LABEL,
-      medals: FIXED_FINAL_LABEL,
+      salaryGrade: el.salaryGrade.value.trim(),
+      medals: el.medals.value.trim(),
       photoDataUrl: currentPhotoDataUrl
     };
   }
@@ -311,8 +312,8 @@
     setCardField(el.cardGeneralEdu, formatDisplayValue(data.generalEdu));
     setCardField(el.cardDegree, formatDisplayValue(data.degree));
     setCardField(el.cardLanguages, formatDisplayValue(data.languages));
-    setCardField(el.cardSalaryGrade, FIXED_FINAL_LABEL);
-    setCardField(el.cardMedals, FIXED_FINAL_LABEL);
+    setCardField(el.cardSalaryGrade, formatDisplayValue(data.salaryGrade));
+    setCardField(el.cardMedals, formatDisplayValue(data.medals));
 
     el.cardRefCode.textContent = formatDisplayValue(data.refCode);
   }
@@ -365,6 +366,8 @@
     }
 
     el.languages.value = record.languages || '';
+    el.salaryGrade.value = record.salaryGrade || '';
+    el.medals.value = record.medals || '';
     setPhoto(record.photoDataUrl || '');
 
     clearValidationErrors();
@@ -389,6 +392,8 @@
       degreeSelectValue: el.degreeSelect.value,
       degreeCustomValue: el.degreeCustom.value,
       languages: el.languages.value,
+      salaryGrade: el.salaryGrade.value,
+      medals: el.medals.value,
       photoDataUrl: currentPhotoDataUrl
     };
   }
@@ -526,6 +531,8 @@
       generalEdu: 'ទុតិយភូមិ',
       degree: 'បរិញ្ញាបត្រជាន់ខ្ពស់',
       languages: 'អង់គ្លេស',
+      salaryGrade: 'ក២-៣ (អនុក្រឹត្យ៖ ៨៥៩ អនក្រ.តត) នឹងដាក់ស្នើសុំ ក២-២ (ឆ្នាំ២០១៩មិនទាន់ធ្លាក់)',
+      medals: 'មេដាយមុនីសារាភណ្ឌ ថ្នាក់ធិបឌិន្ទ (២០១៨)',
       photoDataUrl: createSamplePortraitSvgDataUrl()
     });
     updateSampleToggleButton(true);
@@ -601,7 +608,7 @@
       ctx.font = seg.font;
       const words = seg.text.trim().split(/\s+/);
       words.forEach((word, wIdx) => {
-        const prefix = currentLineWidth > 0 ? (wIdx === 0 ? '  ' : ' ') : '';
+        const prefix = currentLineWidth > 0 ? (wIdx === 0 ? (seg.leadingGap ?? '  ') : ' ') : '';
         const piece = prefix + word;
         const pieceW = ctx.measureText(piece).width;
 
@@ -613,14 +620,26 @@
         const token = currentLineWidth > 0 ? piece : word;
         const tokenW = currentLineWidth > 0 ? pieceW : ctx.measureText(word).width;
         if (tokenW <= maxWidth) {
-          lines[lines.length - 1].push({ text: token, font: seg.font, dy: seg.dy || 0, width: tokenW });
+          lines[lines.length - 1].push({
+            text: token,
+            font: seg.font,
+            color: seg.color,
+            dy: seg.dy || 0,
+            width: tokenW
+          });
           currentLineWidth += tokenW;
         } else {
           const wrapped = wrapCanvasText(ctx, word, maxWidth);
           wrapped.forEach((chunk, cIdx) => {
             if (cIdx > 0) lines.push([]);
             const cw = ctx.measureText(chunk).width;
-            lines[lines.length - 1].push({ text: chunk, font: seg.font, dy: seg.dy || 0, width: cw });
+            lines[lines.length - 1].push({
+              text: chunk,
+              font: seg.font,
+              color: seg.color,
+              dy: seg.dy || 0,
+              width: cw
+            });
             currentLineWidth = cw;
           });
         }
@@ -628,6 +647,21 @@
     }
 
     return lines.length && lines[0].length ? lines : [[]];
+  }
+
+  function drawStyledLines(ctx, styledLines, startX, startY, lineH, fallbackColor = '#0f172a') {
+    let y = startY;
+    styledLines.forEach((lineRuns) => {
+      let x = startX;
+      lineRuns.forEach((run) => {
+        ctx.font = run.font;
+        ctx.fillStyle = run.color || fallbackColor;
+        ctx.fillText(run.text, x, y + (run.dy || 0));
+        x += run.width;
+      });
+      y += lineH;
+    });
+    return y;
   }
 
   function createCultureCrestDataUrl(isWatermark = false) {
@@ -724,7 +758,7 @@
       { label: '៦.កម្រិតវប្បធម៌ទូទៅ', lines: wrapCanvasText(mCtx, formatDisplayValue(data.generalEdu), bottomValueMaxW) },
       { label: '៧.សញ្ញាបត្រ', lines: wrapCanvasText(mCtx, formatDisplayValue(data.degree), bottomValueMaxW) },
       { label: '៨.ចំណេះដឹងផ្នែកភាសា', lines: wrapCanvasText(mCtx, formatDisplayValue(data.languages), bottomValueMaxW) },
-      { label: '៩.កាំប្រាក់', lines: [FIXED_FINAL_LABEL] }
+      { label: '៩.កាំប្រាក់ចុងក្រោយ', lines: wrapCanvasText(mCtx, formatDisplayValue(data.salaryGrade), bottomValueMaxW) }
     ];
 
     const roleBoxH = roleLines.length * lineH + 10;
@@ -739,8 +773,12 @@
       cursorY += row.lines.length * lineH;
     });
 
-    const medalsFullText = `១០.ធ្លាប់ទទួលបានគ្រឿងឥស្សរិយយសៈ ៖  ${FIXED_FINAL_LABEL}`;
-    const medalsLines = wrapCanvasText(mCtx, medalsFullText, cardW - paddingX * 2);
+    const medalsSegments = [
+      { text: '១០.ធ្លាប់ទទួលបានគ្រឿងឥស្សរិយយសចុងក្រោយ', font: fontRegular, color: '#1e293b' },
+      { text: '៖', font: fontRegular, color: '#7a191e', leadingGap: ' ' },
+      { text: formatDisplayValue(data.medals), font: fontRegular, color: '#0f172a' }
+    ];
+    const medalsLines = layoutStyledRuns(mCtx, medalsSegments, cardW - paddingX * 2);
     cursorY += medalsLines.length * lineH + 22;
     const cardH = Math.max(cursorY + 76, 650);
 
@@ -894,15 +932,7 @@
 
       const rowStartY = y;
       if (row.styledLines) {
-        row.styledLines.forEach((lineRuns) => {
-          let x = valueX;
-          lineRuns.forEach((run) => {
-            ctx.font = run.font;
-            ctx.fillText(run.text, x, y + run.dy);
-            x += run.width;
-          });
-          y += lineH;
-        });
+        y = drawStyledLines(ctx, row.styledLines, valueX, y, lineH);
       } else {
         row.lines.forEach((ln) => {
           ctx.fillText(ln, valueX, y);
@@ -988,11 +1018,7 @@
       ctx.restore();
     });
 
-    ctx.fillStyle = '#0f172a';
-    medalsLines.forEach((ln) => {
-      ctx.fillText(ln, paddingX, y);
-      y += lineH;
-    });
+    y = drawStyledLines(ctx, medalsLines, paddingX, y, lineH);
 
     // Official Footer Bar
     const footerLineY = cardH - 64;
@@ -1064,8 +1090,8 @@
           generalEdu: formatDisplayValue(data.generalEdu),
           degree: formatDisplayValue(data.degree),
           languages: formatDisplayValue(data.languages),
-          salaryGrade: FIXED_FINAL_LABEL,
-          medals: FIXED_FINAL_LABEL
+          salaryGrade: formatDisplayValue(data.salaryGrade),
+          medals: formatDisplayValue(data.medals)
         },
         cardImageBase64,
         sendCardImage: true
@@ -1116,7 +1142,9 @@
       el.pob,
       el.address,
       el.startDateText,
-      el.languages
+      el.languages,
+      el.salaryGrade,
+      el.medals
     ];
 
     liveInputs.forEach((input) => {

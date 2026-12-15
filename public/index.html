@@ -305,6 +305,34 @@
             </div>
           </div>
 
+          <!-- Section 4: Salary Grade & Medals -->
+          <div class="form-section">
+            <div class="section-heading">
+              <span class="section-badge">៤</span>
+              <h3>កាំប្រាក់ និងគ្រឿងឥស្សរិយយស</h3>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="salaryGrade">៩. កាំប្រាក់ចុងក្រោយ</label>
+              <input
+                type="text"
+                id="salaryGrade"
+                name="salaryGrade"
+                placeholder="ឧ. ក២-៣ (អនុក្រឹត្យ៖ ៨៥៩ អនក្រ.តត) នឹងដាក់ស្នើសុំ ក២-២"
+              />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="medals">១០. ធ្លាប់ទទួលបានគ្រឿងឥស្សរិយយសចុងក្រោយ</label>
+              <input
+                type="text"
+                id="medals"
+                name="medals"
+                placeholder="ឧ. មេដាយមុនីសារាភណ្ឌ ថ្នាក់ធិបឌិន្ទ (២០១៨)"
+              />
+            </div>
+          </div>
+
           <div id="formErrorBox" class="form-error hidden" role="alert"></div>
 
           <!-- Form Submit Actions -->
@@ -464,14 +492,14 @@
               </div>
 
               <div class="card-row">
-                <span class="card-label">៩.កាំប្រាក់</span>
+                <span class="card-label">៩.កាំប្រាក់ចុងក្រោយ</span>
                 <span class="card-colon">៖</span>
-                <span id="cardSalaryGrade" class="card-value">ចុងក្រោយ</span>
+                <span id="cardSalaryGrade" class="card-value placeholder-text"></span>
               </div>
 
               <div class="card-row-inline">
-                <span class="card-label-inline">១០.ធ្លាប់ទទួលបានគ្រឿងឥស្សរិយយសៈ ៖</span>
-                <span id="cardMedals" class="card-value">ចុងក្រោយ</span>
+                <span class="card-label-inline">១០.ធ្លាប់ទទួលបានគ្រឿងឥស្សរិយយសចុងក្រោយ <span class="card-colon">៖</span></span>
+                <span id="cardMedals" class="card-value placeholder-text"></span>
               </div>
             </div>
 

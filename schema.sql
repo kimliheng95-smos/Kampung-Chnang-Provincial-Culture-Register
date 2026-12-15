@@ -14,11 +14,10 @@ CREATE TABLE IF NOT EXISTS staff_records (
   general_edu TEXT,
   degree TEXT,
   languages TEXT,
-  salary_grade TEXT NOT NULL DEFAULT 'ចុងក្រោយ',
-  medals TEXT NOT NULL DEFAULT 'ចុងក្រោយ',
+  salary_grade TEXT,
+  medals TEXT,
   photo_data_url TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
-
 CREATE INDEX IF NOT EXISTS idx_staff_records_civil_id ON staff_records (civil_id);
-CREATE INDEX IF NOT EXISTS idx_staff_records_created_at ON staff_records (created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_staff_records_created_at ON staff_records (created_at DESC);   

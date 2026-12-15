@@ -25,12 +25,15 @@ async function ensureStaffTable(sql, databaseUrl) {
       general_edu TEXT,
       degree TEXT,
       languages TEXT,
-      salary_grade TEXT NOT NULL DEFAULT 'ចុងក្រោយ',
-      medals TEXT NOT NULL DEFAULT 'ចុងក្រោយ',
+      salary_grade TEXT,
+      medals TEXT,
       photo_data_url TEXT,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )
   `;
+
+  await sql`ALTER TABLE staff_records ALTER COLUMN salary_grade DROP NOT NULL`;
+  await sql`ALTER TABLE staff_records ALTER COLUMN medals DROP NOT NULL`;
 
   initializedUrls.add(databaseUrl);
 }
@@ -77,8 +80,8 @@ export async function saveStaffToNeon(staff, env = {}) {
       ${String(staff.generalEdu || '').trim() || null},
       ${String(staff.degree || '').trim() || null},
       ${String(staff.languages || '').trim() || null},
-      ${'ចុងក្រោយ'},
-      ${'ចុងក្រោយ'},
+      ${String(staff.salaryGrade || '').trim() || null},
+      ${String(staff.medals || '').trim() || null},
       ${String(staff.photoDataUrl || '').trim() || null}
     )
     RETURNING id

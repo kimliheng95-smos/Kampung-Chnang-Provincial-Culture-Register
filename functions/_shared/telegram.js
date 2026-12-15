@@ -44,8 +44,8 @@ export function formatStaffTelegramHtml(staff) {
     `<b>៦. កម្រិតវប្បធម៌ទូទៅ ៖</b> ${val(staff.generalEdu)}`,
     `<b>៧. សញ្ញាបត្រ ៖</b> ${val(staff.degree)}`,
     `<b>៨. ចំណេះដឹងផ្នែកភាសា ៖</b> ${val(staff.languages)}`,
-    '<b>៩. កាំប្រាក់ ៖</b> ចុងក្រោយ',
-    '<b>១០. ធ្លាប់ទទួលបានគ្រឿងឥស្សរិយយសៈ ៖</b> ចុងក្រោយ',
+    `<b>៩. កាំប្រាក់ចុងក្រោយ ៖</b> ${val(staff.salaryGrade)}`,
+    `<b>១០. ធ្លាប់ទទួលបានគ្រឿងឥស្សរិយយសចុងក្រោយ ៖</b> ${val(staff.medals)}`,
     '',
     `🆔 <b>លេខកូដឯកសារ៖</b> ${val(staff.refCode)}`
   ].join('\n');
