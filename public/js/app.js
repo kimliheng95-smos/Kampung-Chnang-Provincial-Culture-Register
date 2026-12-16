@@ -90,6 +90,7 @@
     cardPhotoEmpty: document.getElementById('cardPhotoEmpty'),
 
     // Card export actions
+    printCardBtn: document.getElementById('printCardBtn'),
     downloadPngBtn: document.getElementById('downloadPngBtn'),
 
     toastContainer: document.getElementById('toastContainer')
@@ -1255,6 +1256,7 @@
     });
 
     el.fillSampleBtn.addEventListener('click', toggleSampleRecord);
+    el.printCardBtn.addEventListener('click', () => window.print());
     el.downloadPngBtn.addEventListener('click', downloadCardAsPng);
 
     // Mobile quick navigation active pill
