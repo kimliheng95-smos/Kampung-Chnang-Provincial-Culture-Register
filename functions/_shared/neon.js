@@ -14,6 +14,7 @@ async function ensureStaffTable(sql, databaseUrl) {
       id BIGSERIAL PRIMARY KEY,
       ref_code TEXT,
       role TEXT NOT NULL,
+      skill TEXT,
       full_name_kh TEXT NOT NULL,
       full_name_lat TEXT,
       gender TEXT NOT NULL DEFAULT 'ប្រុស',
@@ -32,6 +33,7 @@ async function ensureStaffTable(sql, databaseUrl) {
     )
   `;
 
+  await sql`ALTER TABLE staff_records ADD COLUMN IF NOT EXISTS skill TEXT`;
   await sql`ALTER TABLE staff_records ALTER COLUMN salary_grade DROP NOT NULL`;
   await sql`ALTER TABLE staff_records ALTER COLUMN medals DROP NOT NULL`;
 
@@ -52,6 +54,7 @@ export async function saveStaffToNeon(staff, env = {}) {
     INSERT INTO staff_records (
       ref_code,
       role,
+      skill,
       full_name_kh,
       full_name_lat,
       gender,
@@ -69,6 +72,7 @@ export async function saveStaffToNeon(staff, env = {}) {
     ) VALUES (
       ${String(staff.refCode || '').trim() || null},
       ${String(staff.role || '').trim()},
+      ${String(staff.skill || '').trim() || null},
       ${String(staff.fullNameKh || '').trim()},
       ${String(staff.fullNameLat || '').trim() || null},
       ${gender},

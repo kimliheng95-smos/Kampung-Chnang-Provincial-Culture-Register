@@ -35,6 +35,7 @@ export function formatStaffTelegramHtml(staff) {
     '<i>🏛 មន្ទីរវប្បធម៌ និងវិចិត្រសិល្បៈ ខេត្តកំពង់ឆ្នាំង</i>',
     '',
     `<b>- តួនាទីៈ</b> ${val(staff.role)}`,
+    `<b>- ជំនាញៈ</b> ${val(staff.skill)}`,
     `<b>១. គោត្តនាម និងនាម ៖</b> ${nameLine}`,
     `   <b>- អត្តលេខមន្ត្រីរាជការ ៖</b> ${val(staff.civilId)}`,
     `<b>២. ថ្ងៃខែឆ្នាំកំណើត ៖</b> ${val(staff.dobText)}`,

@@ -46,7 +46,8 @@ const STATIC_FILES = new Map([
   ['/', { file: 'index.html', type: 'text/html; charset=utf-8' }],
   ['/index.html', { file: 'index.html', type: 'text/html; charset=utf-8' }],
   ['/css/styles.css', { file: 'css/styles.css', type: 'text/css; charset=utf-8' }],
-  ['/js/app.js', { file: 'js/app.js', type: 'application/javascript; charset=utf-8' }]
+  ['/js/app.js', { file: 'js/app.js', type: 'application/javascript; charset=utf-8' }],
+  ['/img/logo.png', { file: 'img/logo.png', type: 'image/png' }]
 ]);
 
 function sendJson(res, statusCode, payload) {

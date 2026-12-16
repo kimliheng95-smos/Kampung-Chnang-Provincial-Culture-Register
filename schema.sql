@@ -3,6 +3,7 @@ CREATE TABLE IF NOT EXISTS staff_records (
   id BIGSERIAL PRIMARY KEY,
   ref_code TEXT,
   role TEXT NOT NULL,
+  skill TEXT,
   full_name_kh TEXT NOT NULL,
   full_name_lat TEXT,
   gender TEXT NOT NULL DEFAULT 'ប្រុស',

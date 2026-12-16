@@ -17,26 +17,8 @@
   <header class="app-header no-print">
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-emblem" aria-hidden="true">
-          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="32" cy="32" r="30" fill="#7A191E" stroke="#D4AF37" stroke-width="2.5" />
-            <circle cx="32" cy="32" r="24" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 3" />
-            <path
-              d="M32 13C35.5 19.5 39 24.5 39 30.5C39 35.5 35.8 39 32 39C28.2 39 25 35.5 25 30.5C25 24.5 28.5 19.5 32 13Z"
-              fill="#F6E6B4"
-            />
-            <path
-              d="M21.5 21.5C24.5 24 27.5 28.5 26.8 34C26.2 38.2 22.8 40.5 19 39.5C15.5 38.5 14 33.8 15.5 29C16.8 25 19.2 22.8 21.5 21.5Z"
-              fill="#D4AF37"
-              fill-opacity="0.9"
-            />
-            <path
-              d="M42.5 21.5C39.5 24 36.5 28.5 37.2 34C37.8 38.2 41.2 40.5 45 39.5C48.5 38.5 50 33.8 48.5 29C47.2 25 44.8 22.8 42.5 21.5Z"
-              fill="#D4AF37"
-              fill-opacity="0.9"
-            />
-            <path d="M18 44.5C22.5 42 41.5 42 46 44.5C43 48.5 38 50.5 32 50.5C26 50.5 21 48.5 18 44.5Z" fill="#F6E6B4" />
-          </svg>
+        <div class="brand-emblem">
+          <img src="img/logo.png" alt="និមិត្តសញ្ញាក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ" width="58" height="58" />
         </div>
         <div class="brand-text">
           <p class="brand-kingdom">ព្រះរាជាណាចក្រកម្ពុជា • ក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ</p>
@@ -145,7 +127,16 @@
                     <option value="មន្ត្រីជំនាញ"></option>
                     <option value="មន្ត្រីរដ្ឋបាល"></option>
                     <option value="មន្ត្រីគណនេយ្យ"></option>
-                  </datalist>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="skill">ជំនាញ</label>
+                  <input
+                    type="text"
+                    id="skill"
+                    name="skill"
+                    placeholder="ឧ. គ្រប់គ្រងវប្បធម៌ / បច្ចេកវិទ្យាព័ត៌មាន / គណនេយ្យ"
+                  />
                 </div>
               </div>
             </div>
@@ -376,29 +367,11 @@
             <span class="card-corner corner-bl" aria-hidden="true"></span>
             <span class="card-corner corner-br" aria-hidden="true"></span>
 
-            <!-- Subtle Cultural Watermark -->
-            <div class="card-watermark" aria-hidden="true">
-              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="32" cy="32" r="29" stroke="#7A191E" stroke-width="1.5" />
-                <circle cx="32" cy="32" r="23" stroke="#C89D28" stroke-width="1" stroke-dasharray="3 3" />
-                <path d="M32 13C35.5 19.5 39 24.5 39 30.5C39 35.5 35.8 39 32 39C28.2 39 25 35.5 25 30.5C25 24.5 28.5 19.5 32 13Z" fill="#7A191E" />
-                <path d="M21.5 21.5C24.5 24 27.5 28.5 26.8 34C26.2 38.2 22.8 40.5 19 39.5C15.5 38.5 14 33.8 15.5 29C16.8 25 19.2 22.8 21.5 21.5Z" fill="#C89D28" />
-                <path d="M42.5 21.5C39.5 24 36.5 28.5 37.2 34C37.8 38.2 41.2 40.5 45 39.5C48.5 38.5 50 33.8 48.5 29C47.2 25 44.8 22.8 42.5 21.5Z" fill="#C89D28" />
-                <path d="M18 44.5C22.5 42 41.5 42 46 44.5C43 48.5 38 50.5 32 50.5C26 50.5 21 48.5 18 44.5Z" fill="#7A191E" />
-              </svg>
-            </div>
-
             <!-- Institutional Culture Header -->
             <header class="card-header">
               <div class="card-header-brand">
-                <div class="card-crest" aria-hidden="true">
-                  <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="32" cy="32" r="30" fill="#7A191E" stroke="#C89D28" stroke-width="2.5" />
-                    <path d="M32 13C35.5 19.5 39 24.5 39 30.5C39 35.5 35.8 39 32 39C28.2 39 25 35.5 25 30.5C25 24.5 28.5 19.5 32 13Z" fill="#F6E6B4" />
-                    <path d="M21.5 21.5C24.5 24 27.5 28.5 26.8 34C26.2 38.2 22.8 40.5 19 39.5C15.5 38.5 14 33.8 15.5 29C16.8 25 19.2 22.8 21.5 21.5Z" fill="#D4AF37" />
-                    <path d="M42.5 21.5C39.5 24 36.5 28.5 37.2 34C37.8 38.2 41.2 40.5 45 39.5C48.5 38.5 50 33.8 48.5 29C47.2 25 44.8 22.8 42.5 21.5Z" fill="#D4AF37" />
-                    <path d="M18 44.5C22.5 42 41.5 42 46 44.5C43 48.5 38 50.5 32 50.5C26 50.5 21 48.5 18 44.5Z" fill="#F6E6B4" />
-                  </svg>
+                <div class="card-crest">
+                  <img src="img/logo.png" alt="និមិត្តសញ្ញា" width="48" height="48" />
                 </div>
                 <div>
                   <p class="card-ministry">ក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ</p>
@@ -413,6 +386,11 @@
                 <div class="card-role-line">
                   <span class="role-prefix">- តួនាទីៈ</span>
                   <span id="cardRole" class="role-value placeholder-text">មិនទាន់បញ្ចូលតួនាទី</span>
+                </div>
+
+                <div id="cardSkillLine" class="card-role-line card-skill-line hidden">
+                  <span class="role-prefix">- ជំនាញៈ</span>
+                  <span id="cardSkill" class="skill-value"></span>
                 </div>
 
                 <div class="card-rows-group">
@@ -490,7 +468,6 @@
                 <span class="card-colon">៖</span>
                 <span id="cardLanguages" class="card-value placeholder-text"></span>
               </div>
-
               <div class="card-row">
                 <span class="card-label">៩.កាំប្រាក់ចុងក្រោយ</span>
                 <span class="card-colon">៖</span>

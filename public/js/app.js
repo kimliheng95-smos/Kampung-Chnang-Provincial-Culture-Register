@@ -3,6 +3,7 @@
 
   const REF_SEQ_KEY = 'kc_culture_ref_seq_v1';
   const OTHER_OPTION_VALUE = '__other__';
+  const LOGO_SRC = 'img/logo.png';
   const KHMER_DIGITS = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩'];
   const KHMER_MONTHS = [
     'មករា',
@@ -48,6 +49,7 @@
 
     // Inputs
     role: document.getElementById('role'),
+    skill: document.getElementById('skill'),
     fullNameKh: document.getElementById('fullNameKh'),
     fullNameLat: document.getElementById('fullNameLat'),
     civilId: document.getElementById('civilId'),
@@ -68,6 +70,8 @@
     // Card preview
     officialCard: document.getElementById('officialCard'),
     cardRole: document.getElementById('cardRole'),
+    cardSkillLine: document.getElementById('cardSkillLine'),
+    cardSkill: document.getElementById('cardSkill'),
     cardNameKh: document.getElementById('cardNameKh'),
     cardNameLat: document.getElementById('cardNameLat'),
     cardGender: document.getElementById('cardGender'),
@@ -271,6 +275,7 @@
   function readFormData() {
     return {
       role: el.role.value.trim(),
+      skill: el.skill.value.trim(),
       refCode: buildNextRefCode(),
       fullNameKh: el.fullNameKh.value.trim(),
       fullNameLat: el.fullNameLat.value.trim(),
@@ -298,6 +303,9 @@
   function renderPreview() {
     const data = readFormData();
     setCardField(el.cardRole, formatDisplayValue(data.role), 'មិនទាន់បញ្ចូលតួនាទី');
+    const skillDisplay = formatDisplayValue(data.skill);
+    el.cardSkill.textContent = skillDisplay;
+    el.cardSkillLine.classList.toggle('hidden', !skillDisplay);
     setCardField(el.cardNameKh, formatDisplayValue(data.fullNameKh));
 
     el.cardNameLat.textContent = data.fullNameLat;
@@ -332,6 +340,7 @@
     }
 
     el.role.value = record.role || '';
+    el.skill.value = record.skill || '';
     el.fullNameKh.value = record.fullNameKh || '';
     el.fullNameLat.value = record.fullNameLat || '';
     setSelectedGender(record.gender || 'ប្រុស');
@@ -377,6 +386,7 @@
   function captureFormSnapshot() {
     return {
       role: el.role.value,
+      skill: el.skill.value,
       fullNameKh: el.fullNameKh.value,
       fullNameLat: el.fullNameLat.value,
       gender: getSelectedGender(),
@@ -520,6 +530,7 @@
     preSampleSnapshot = captureFormSnapshot();
     populateForm({
       role: 'ប្រធាននាយកដ្ឋាន',
+      skill: 'គ្រប់គ្រងវប្បធម៌',
       fullNameKh: 'កែវ កាន់វីរៈ',
       fullNameLat: 'Keo Kannvirak',
       gender: 'ប្រុស',
@@ -664,26 +675,6 @@
     return y;
   }
 
-  function createCultureCrestDataUrl(isWatermark = false) {
-    const svg = isWatermark
-      ? `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 64 64" fill="none">
-          <circle cx="32" cy="32" r="29" stroke="#7A191E" stroke-width="1.5"/>
-          <circle cx="32" cy="32" r="23" stroke="#C89D28" stroke-width="1" stroke-dasharray="3 3"/>
-          <path d="M32 13C35.5 19.5 39 24.5 39 30.5C39 35.5 35.8 39 32 39C28.2 39 25 35.5 25 30.5C25 24.5 28.5 19.5 32 13Z" fill="#7A191E"/>
-          <path d="M21.5 21.5C24.5 24 27.5 28.5 26.8 34C26.2 38.2 22.8 40.5 19 39.5C15.5 38.5 14 33.8 15.5 29C16.8 25 19.2 22.8 21.5 21.5Z" fill="#C89D28"/>
-          <path d="M42.5 21.5C39.5 24 36.5 28.5 37.2 34C37.8 38.2 41.2 40.5 45 39.5C48.5 38.5 50 33.8 48.5 29C47.2 25 44.8 22.8 42.5 21.5Z" fill="#C89D28"/>
-          <path d="M18 44.5C22.5 42 41.5 42 46 44.5C43 48.5 38 50.5 32 50.5C26 50.5 21 48.5 18 44.5Z" fill="#7A191E"/>
-        </svg>`
-      : `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 64 64" fill="none">
-          <circle cx="32" cy="32" r="30" fill="#7A191E" stroke="#C89D28" stroke-width="2.5"/>
-          <path d="M32 13C35.5 19.5 39 24.5 39 30.5C39 35.5 35.8 39 32 39C28.2 39 25 35.5 25 30.5C25 24.5 28.5 19.5 32 13Z" fill="#F6E6B4"/>
-          <path d="M21.5 21.5C24.5 24 27.5 28.5 26.8 34C26.2 38.2 22.8 40.5 19 39.5C15.5 38.5 14 33.8 15.5 29C16.8 25 19.2 22.8 21.5 21.5Z" fill="#D4AF37"/>
-          <path d="M42.5 21.5C39.5 24 36.5 28.5 37.2 34C37.8 38.2 41.2 40.5 45 39.5C48.5 38.5 50 33.8 48.5 29C47.2 25 44.8 22.8 42.5 21.5Z" fill="#D4AF37"/>
-          <path d="M18 44.5C22.5 42 41.5 42 46 44.5C43 48.5 38 50.5 32 50.5C26 50.5 21 48.5 18 44.5Z" fill="#F6E6B4"/>
-        </svg>`;
-    return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
-  }
-
   function drawRoundedRect(ctx, x, y, w, h, r) {
     ctx.beginPath();
     ctx.moveTo(x + r, y);
@@ -737,6 +728,13 @@
     const roleText = `${rolePrefix}${formatDisplayValue(data.role) || 'មិនទាន់បញ្ចូលតួនាទី'}`;
     const roleLines = wrapCanvasText(mCtx, roleText, roleMaxW);
 
+    const skillPrefix = '- ជំនាញៈ ';
+    const skillPrefixW = mCtx.measureText(skillPrefix).width;
+    const skillValue = formatDisplayValue(data.skill);
+    const skillLines = skillValue
+      ? wrapCanvasText(mCtx, `${skillPrefix}${skillValue}`, roleMaxW)
+      : [];
+
     const row1Segments = [
       { text: formatDisplayValue(data.fullNameKh), font: fontBold, dy: 0 },
       { text: data.fullNameLat || '', font: fontLatin, dy: 2 },
@@ -761,7 +759,7 @@
       { label: '៩.កាំប្រាក់ចុងក្រោយ', lines: wrapCanvasText(mCtx, formatDisplayValue(data.salaryGrade), bottomValueMaxW) }
     ];
 
-    const roleBoxH = roleLines.length * lineH + 10;
+    const roleBoxH = (roleLines.length + skillLines.length) * lineH + 10;
     let cursorY = bodyTopY + roleBoxH + 12;
     topRows.forEach((row) => {
       const count = row.styledLines ? row.styledLines.length : row.lines.length;
@@ -835,21 +833,12 @@
       ctx.strokeRect(0.75, 0.75, cardW - 1.5, cardH - 1.5);
     }
 
-    // Center Subtle Watermark
-    try {
-      const wmImg = await loadImageAsync(createCultureCrestDataUrl(true));
-      ctx.save();
-      ctx.globalAlpha = 0.045;
-      ctx.drawImage(wmImg, cardW / 2 - 155, cardH * 0.56 - 155, 310, 310);
-      ctx.restore();
-    } catch {
-      // Non-fatal if watermark SVG fails
-    }
+    // Official Logo Watermark intentionally omitted (logo has a solid black background)
 
     // Institutional Culture Card Header
     ctx.textBaseline = 'top';
     try {
-      const crestImg = await loadImageAsync(createCultureCrestDataUrl(false));
+      const crestImg = await loadImageAsync(LOGO_SRC);
       ctx.drawImage(crestImg, paddingX, headerTop + 2, 62, 62);
     } catch {
       // Non-fatal
@@ -908,17 +897,22 @@
 
     let y = bodyTopY + 5;
     ctx.font = fontBold;
-    roleLines.forEach((ln, idx) => {
-      if (idx === 0 && ln.startsWith(rolePrefix)) {
-        ctx.fillStyle = '#7a191e';
-        ctx.fillText(rolePrefix, paddingX + 16, y);
-        ctx.fillStyle = '#0f172a';
-        ctx.fillText(ln.slice(rolePrefix.length), paddingX + 16 + rolePrefixW, y);
-      } else {
-        ctx.fillStyle = '#0f172a';
-        ctx.fillText(ln, paddingX + 16, y);
-      }
-      y += lineH;
+    [
+      { lines: roleLines, prefix: rolePrefix, prefixW: rolePrefixW },
+      { lines: skillLines, prefix: skillPrefix, prefixW: skillPrefixW }
+    ].forEach((group) => {
+      group.lines.forEach((ln, idx) => {
+        if (idx === 0 && ln.startsWith(group.prefix)) {
+          ctx.fillStyle = '#7a191e';
+          ctx.fillText(group.prefix, paddingX + 16, y);
+          ctx.fillStyle = '#0f172a';
+          ctx.fillText(ln.slice(group.prefix.length), paddingX + 16 + group.prefixW, y);
+        } else {
+          ctx.fillStyle = '#0f172a';
+          ctx.fillText(ln, paddingX + 16, y);
+        }
+        y += lineH;
+      });
     });
 
     y += 12;
@@ -1080,6 +1074,7 @@
         staff: {
           ...data,
           role: formatDisplayValue(data.role),
+          skill: formatDisplayValue(data.skill),
           refCode: formatDisplayValue(data.refCode),
           fullNameKh: formatDisplayValue(data.fullNameKh),
           civilId: formatDisplayValue(data.civilId),
@@ -1135,6 +1130,7 @@
   function bindEvents() {
     const liveInputs = [
       el.role,
+      el.skill,
       el.fullNameKh,
       el.fullNameLat,
       el.civilId,
